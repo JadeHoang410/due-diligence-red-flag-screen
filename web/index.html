@@ -72,7 +72,8 @@
       <tbody id="gridBody"></tbody>
     </table>
   </div>
-  <div style="margin-top:12px"><button id="runBtn" type="button">Run screen</button></div>
+  <div style="margin-top:12px" class="row"><button id="runBtn" type="button">Run screen</button><button id="deckBtn" class="secondary" type="button" disabled>Download deck (HTML)</button></div>
+  <p class="note">The deck is one HTML file with one slide per flagged year, a questions slide and a method slide. Open it in a browser, or print to PDF. It uses no AI and sends nothing anywhere: every number is the screen's own output.</p>
 
   <h2>3. Result</h2>
   <div id="results"><p class="note">Run the screen to see the result.</p></div>
@@ -82,6 +83,7 @@
 
 <script src="panel.js"></script>
 <script src="engine.js"></script>
+<script src="deck.js"></script>
 <script>
 (function () {
   var YEARS = PANEL_DATA.years;
@@ -108,6 +110,7 @@
   var gridBody = document.getElementById("gridBody");
   var select = document.getElementById("companySelect");
   var results = document.getElementById("results");
+  var lastRun = null;
 
   // Build the grid
   YEARS.forEach(function (y) {
@@ -178,6 +181,12 @@
     var flags = RedFlagEngine.flagCompany(metrics, THRESH);
     var high = flags.filter(function (f) { return f.severity === "high"; }).length;
     var shortYears = RedFlagEngine.shortlistYears(flags);
+    var pick = select.options[select.selectedIndex];
+    lastRun = {
+      company: (pick && pick.value) ? pick.textContent : "Entered figures",
+      metrics: metrics, flags: flags, shortYears: shortYears
+    };
+    document.getElementById("deckBtn").disabled = false;
     var verdict = shortYears.length > 0
       ? '<span class="verdict yes">Shortlist: ' + shortYears.length + ' year(s) with three or more measures in the worst quarter</span>'
       : '<span class="verdict no">Not on the shortlist: no year with three or more measures in the worst quarter</span>';
@@ -225,6 +234,20 @@
     setGrid(null); results.innerHTML = '<p class="note">Grid cleared.</p>';
   });
   document.getElementById("runBtn").addEventListener("click", run);
+  document.getElementById("deckBtn").addEventListener("click", function () {
+    if (!lastRun) return;
+    var html = RedFlagDeck.build({
+      company: lastRun.company, metrics: lastRun.metrics, flags: lastRun.flags,
+      shortYears: lastRun.shortYears, labels: MEASURE_LABEL, fmt: FMT,
+      questions: RedFlagEngine.QUESTIONS, years: YEARS
+    });
+    var blob = new Blob([html], { type: "text/html" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = lastRun.company.replace(/[^A-Za-z0-9]+/g, "_") + "_red_flag_deck.html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
 })();
 </script>
 </body>

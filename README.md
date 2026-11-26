@@ -58,6 +58,10 @@ Babcock & Wilcox Enterprises: operating cash flow was negative in every flagged 
 
 Open `web/index.html` in a browser. Pick a company, see its six years of flags, and run the screen on any figures you enter.
 
+After a screen runs, **Download deck (HTML)** builds a slide deck from the same results: a verdict, the measures by year, one slide per flagged year, the questions for management, and the method and limits. It is one HTML file. It uses no AI and sends nothing anywhere, so every number on a slide is the screen's own output. Open it in a browser or print to PDF.
+
+Tests: `node web/parity_test.js` checks the browser engine against the Python rules (365 flags in each). `node web/deck_test.js` checks every company's deck against the engine. `python3 web/browser_test.py` runs the page in a headless browser.
+
 ## How to run
 
 Requires Python 3 (standard library only).
@@ -77,6 +81,6 @@ AI (Claude) drafted the data scripts, the tests, the summaries and this README. 
 ## Next steps
 
 1. Run the plan credibility check on companies with published guidance.
-2. Add an automatic deck generator to the web tool: pick a company, get a slide deck built from its flags and filing figures, with each claim linked to its source row.
+2. Add an AI step to the deck: draft the slide wording with a model, and check that every number in the wording matches the screen output. Needs a key; the template deck above works without one.
 3. Resolve the three failed downloads to extend the panel.
 4. Replace the leverage measure with a version that handles near-zero EBITDA.
