@@ -1,0 +1,2557 @@
+[
+ {
+  "company": "SUPERIOR INDUSTRIES INTERNATIONAL INC",
+  "year": "2019",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.037
+ },
+ {
+  "company": "PAR TECHNOLOGY CORP",
+  "year": "2019",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": -0.031
+ },
+ {
+  "company": "LIFETIME BRANDS, INC",
+  "year": "2019",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.002
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2019",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.154
+ },
+ {
+  "company": "TRIUMPH GROUP INC",
+  "year": "2019",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.038
+ },
+ {
+  "company": "OIL STATES INTERNATIONAL, INC",
+  "year": "2019",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.103
+ },
+ {
+  "company": "FORUM ENERGY TECHNOLOGIES, INC.",
+  "year": "2019",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.494
+ },
+ {
+  "company": "TPI COMPOSITES, INC",
+  "year": "2019",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.038
+ },
+ {
+  "company": "Everpure, Inc.",
+  "year": "2019",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.072
+ },
+ {
+  "company": "Babcock & Wilcox Enterprises, Inc.",
+  "year": "2019",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": -0.007
+ },
+ {
+  "company": "REV Group, Inc.",
+  "year": "2019",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.026
+ },
+ {
+  "company": "CECO ENVIRONMENTAL CORP",
+  "year": "2019",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": 0.358
+ },
+ {
+  "company": "MODINE MANUFACTURING CO",
+  "year": "2019",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.554
+ },
+ {
+  "company": "FEDERAL SIGNAL CORP /DE/",
+  "year": "2019",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.547
+ },
+ {
+  "company": "SHYFT GROUP, INC.",
+  "year": "2019",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.581
+ },
+ {
+  "company": "TRIMAS CORP",
+  "year": "2019",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.561
+ },
+ {
+  "company": "NN INC",
+  "year": "2019",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.484
+ },
+ {
+  "company": "STONERIDGE INC",
+  "year": "2019",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": 0.24
+ },
+ {
+  "company": "AXCELIS TECHNOLOGIES INC",
+  "year": "2019",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -0.424
+ },
+ {
+  "company": "NETGEAR, INC.",
+  "year": "2019",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": 0.297
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2019",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.506
+ },
+ {
+  "company": "LIFETIME BRANDS, INC",
+  "year": "2019",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 0.084
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2019",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -7.402
+ },
+ {
+  "company": "NN INC",
+  "year": "2019",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 1.78
+ },
+ {
+  "company": "INNOVATE Corp.",
+  "year": "2019",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 0.738
+ },
+ {
+  "company": "OIL STATES INTERNATIONAL, INC",
+  "year": "2019",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -5.859
+ },
+ {
+  "company": "Everpure, Inc.",
+  "year": "2019",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -4.551
+ },
+ {
+  "company": "Babcock & Wilcox Enterprises, Inc.",
+  "year": "2019",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -0.061
+ },
+ {
+  "company": "REV Group, Inc.",
+  "year": "2019",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 1.895
+ },
+ {
+  "company": "ENERPAC TOOL GROUP CORP",
+  "year": "2019",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 3.822
+ },
+ {
+  "company": "DUCOMMUN INC /DE/",
+  "year": "2019",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 3.174
+ },
+ {
+  "company": "SUPERIOR INDUSTRIES INTERNATIONAL INC",
+  "year": "2019",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 10.76
+ },
+ {
+  "company": "LIFETIME BRANDS, INC",
+  "year": "2019",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 150.476
+ },
+ {
+  "company": "NN INC",
+  "year": "2019",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 7.674
+ },
+ {
+  "company": "COLUMBUS MCKINNON CORP",
+  "year": "2019",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 2.881
+ },
+ {
+  "company": "MasterCraft Boat Holdings, Inc.",
+  "year": "2019",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 2.842
+ },
+ {
+  "company": "REV Group, Inc.",
+  "year": "2019",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 6.177
+ },
+ {
+  "company": "SUPERIOR INDUSTRIES INTERNATIONAL INC",
+  "year": "2020",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.075
+ },
+ {
+  "company": "PAR TECHNOLOGY CORP",
+  "year": "2020",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": -0.044
+ },
+ {
+  "company": "TRIMAS CORP",
+  "year": "2020",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": -0.05
+ },
+ {
+  "company": "WABASH NATIONAL Corp",
+  "year": "2020",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": -0.025
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2020",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.216
+ },
+ {
+  "company": "NN INC",
+  "year": "2020",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.168
+ },
+ {
+  "company": "INNOVATE Corp.",
+  "year": "2020",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.003
+ },
+ {
+  "company": "OIL STATES INTERNATIONAL, INC",
+  "year": "2020",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.683
+ },
+ {
+  "company": "FORUM ENERGY TECHNOLOGIES, INC.",
+  "year": "2020",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.352
+ },
+ {
+  "company": "Everpure, Inc.",
+  "year": "2020",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": -0.067
+ },
+ {
+  "company": "MasterCraft Boat Holdings, Inc.",
+  "year": "2020",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": -0.044
+ },
+ {
+  "company": "CECO ENVIRONMENTAL CORP",
+  "year": "2020",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.19
+ },
+ {
+  "company": "ENERPAC TOOL GROUP CORP",
+  "year": "2020",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -0.07
+ },
+ {
+  "company": "DUCOMMUN INC /DE/",
+  "year": "2020",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.17
+ },
+ {
+  "company": "Azenta, Inc.",
+  "year": "2020",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.263
+ },
+ {
+  "company": "TRIUMPH GROUP INC",
+  "year": "2020",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.493
+ },
+ {
+  "company": "BWX Technologies, Inc.",
+  "year": "2020",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.469
+ },
+ {
+  "company": "Blue Bird Corp",
+  "year": "2020",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": 0.095
+ },
+ {
+  "company": "Babcock & Wilcox Enterprises, Inc.",
+  "year": "2020",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -2.708
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2020",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -0.601
+ },
+ {
+  "company": "TRIMAS CORP",
+  "year": "2020",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": -2.628
+ },
+ {
+  "company": "WABASH NATIONAL Corp",
+  "year": "2020",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": -1.556
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2020",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -13.587
+ },
+ {
+  "company": "NN INC",
+  "year": "2020",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -3.798
+ },
+ {
+  "company": "INNOVATE Corp.",
+  "year": "2020",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 0.023
+ },
+ {
+  "company": "OIL STATES INTERNATIONAL, INC",
+  "year": "2020",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -30.563
+ },
+ {
+  "company": "Everpure, Inc.",
+  "year": "2020",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -3.975
+ },
+ {
+  "company": "MasterCraft Boat Holdings, Inc.",
+  "year": "2020",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": -3.179
+ },
+ {
+  "company": "GENTEX CORP",
+  "year": "2020",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 15.38
+ },
+ {
+  "company": "Dorman Products, Inc.",
+  "year": "2020",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 9.681
+ },
+ {
+  "company": "LIFETIME BRANDS, INC",
+  "year": "2020",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 16.799
+ },
+ {
+  "company": "Gentherm Inc",
+  "year": "2020",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 24.62
+ },
+ {
+  "company": "NN INC",
+  "year": "2020",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 15.576
+ },
+ {
+  "company": "INNOVATE Corp.",
+  "year": "2020",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 19.883
+ },
+ {
+  "company": "STONERIDGE INC",
+  "year": "2020",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 16.402
+ },
+ {
+  "company": "OIL STATES INTERNATIONAL, INC",
+  "year": "2020",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 9.55
+ },
+ {
+  "company": "BWX Technologies, Inc.",
+  "year": "2020",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 15.436
+ },
+ {
+  "company": "Babcock & Wilcox Enterprises, Inc.",
+  "year": "2020",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 22.287
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2020",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 25.99
+ },
+ {
+  "company": "Arcosa, Inc.",
+  "year": "2020",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 7.038
+ },
+ {
+  "company": "Dorman Products, Inc.",
+  "year": "2020",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.074
+ },
+ {
+  "company": "LIFETIME BRANDS, INC",
+  "year": "2020",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.275
+ },
+ {
+  "company": "Simpson Manufacturing Co., Inc.",
+  "year": "2020",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.069
+ },
+ {
+  "company": "BWX Technologies, Inc.",
+  "year": "2020",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 1.583
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2020",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.359
+ },
+ {
+  "company": "Arcosa, Inc.",
+  "year": "2020",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.187
+ },
+ {
+  "company": "TRIMAS CORP",
+  "year": "2020",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.062
+ },
+ {
+  "company": "DIGI INTERNATIONAL INC",
+  "year": "2020",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.198
+ },
+ {
+  "company": "LIFETIME BRANDS, INC",
+  "year": "2020",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.125
+ },
+ {
+  "company": "RBC Bearings INC",
+  "year": "2020",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.061
+ },
+ {
+  "company": "TPI COMPOSITES, INC",
+  "year": "2020",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.448
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2020",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.522
+ },
+ {
+  "company": "ENERPAC TOOL GROUP CORP",
+  "year": "2020",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 2.29
+ },
+ {
+  "company": "Crane NXT, Co.",
+  "year": "2020",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 1.71
+ },
+ {
+  "company": "DUCOMMUN INC /DE/",
+  "year": "2020",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 3.53
+ },
+ {
+  "company": "INNOVATE Corp.",
+  "year": "2020",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 111.833
+ },
+ {
+  "company": "STONERIDGE INC",
+  "year": "2020",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 3.028
+ },
+ {
+  "company": "Babcock & Wilcox Enterprises, Inc.",
+  "year": "2020",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 8.362
+ },
+ {
+  "company": "REV Group, Inc.",
+  "year": "2020",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 14.91
+ },
+ {
+  "company": "MODINE MANUFACTURING CO",
+  "year": "2021",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": -0.016
+ },
+ {
+  "company": "PAR TECHNOLOGY CORP",
+  "year": "2021",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.115
+ },
+ {
+  "company": "WABASH NATIONAL Corp",
+  "year": "2021",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.046
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2021",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.028
+ },
+ {
+  "company": "INNOVATE Corp.",
+  "year": "2021",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.022
+ },
+ {
+  "company": "TRIUMPH GROUP INC",
+  "year": "2021",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.125
+ },
+ {
+  "company": "OIL STATES INTERNATIONAL, INC",
+  "year": "2021",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.028
+ },
+ {
+  "company": "FORUM ENERGY TECHNOLOGIES, INC.",
+  "year": "2021",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": -0.004
+ },
+ {
+  "company": "TPI COMPOSITES, INC",
+  "year": "2021",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.026
+ },
+ {
+  "company": "Everpure, Inc.",
+  "year": "2021",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.121
+ },
+ {
+  "company": "Blue Bird Corp",
+  "year": "2021",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.029
+ },
+ {
+  "company": "DUCOMMUN INC /DE/",
+  "year": "2021",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": -0.007
+ },
+ {
+  "company": "SUPERIOR INDUSTRIES INTERNATIONAL INC",
+  "year": "2021",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.29
+ },
+ {
+  "company": "WABASH NATIONAL Corp",
+  "year": "2021",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": -0.091
+ },
+ {
+  "company": "NN INC",
+  "year": "2021",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.419
+ },
+ {
+  "company": "Simpson Manufacturing Co., Inc.",
+  "year": "2021",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.369
+ },
+ {
+  "company": "STONERIDGE INC",
+  "year": "2021",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -0.736
+ },
+ {
+  "company": "NETGEAR, INC.",
+  "year": "2021",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": -0.057
+ },
+ {
+  "company": "Blue Bird Corp",
+  "year": "2021",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -2.716
+ },
+ {
+  "company": "Babcock & Wilcox Enterprises, Inc.",
+  "year": "2021",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -2.84
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2021",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -0.977
+ },
+ {
+  "company": "MODINE MANUFACTURING CO",
+  "year": "2021",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -1.5
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2021",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -1.146
+ },
+ {
+  "company": "INNOVATE Corp.",
+  "year": "2021",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 0.457
+ },
+ {
+  "company": "OIL STATES INTERNATIONAL, INC",
+  "year": "2021",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 1.544
+ },
+ {
+  "company": "TPI COMPOSITES, INC",
+  "year": "2021",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -3.311
+ },
+ {
+  "company": "Everpure, Inc.",
+  "year": "2021",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -6.494
+ },
+ {
+  "company": "Blue Bird Corp",
+  "year": "2021",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 2.062
+ },
+ {
+  "company": "Babcock & Wilcox Enterprises, Inc.",
+  "year": "2021",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 0.994
+ },
+ {
+  "company": "CECO ENVIRONMENTAL CORP",
+  "year": "2021",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 11.625
+ },
+ {
+  "company": "ENERPAC TOOL GROUP CORP",
+  "year": "2021",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 8.995
+ },
+ {
+  "company": "Crane NXT, Co.",
+  "year": "2021",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 74.412
+ },
+ {
+  "company": "DUCOMMUN INC /DE/",
+  "year": "2021",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 7.191
+ },
+ {
+  "company": "KENNAMETAL INC",
+  "year": "2021",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 13.974
+ },
+ {
+  "company": "WABASH NATIONAL Corp",
+  "year": "2021",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 10.776
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2021",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 21.419
+ },
+ {
+  "company": "Azenta, Inc.",
+  "year": "2021",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 8.581
+ },
+ {
+  "company": "OIL STATES INTERNATIONAL, INC",
+  "year": "2021",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 25.181
+ },
+ {
+  "company": "FORUM ENERGY TECHNOLOGIES, INC.",
+  "year": "2021",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 26.174
+ },
+ {
+  "company": "MALIBU BOATS, INC.",
+  "year": "2021",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 11.943
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2021",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 16.791
+ },
+ {
+  "company": "CECO ENVIRONMENTAL CORP",
+  "year": "2021",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.164
+ },
+ {
+  "company": "DUCOMMUN INC /DE/",
+  "year": "2021",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.219
+ },
+ {
+  "company": "SUPERIOR INDUSTRIES INTERNATIONAL INC",
+  "year": "2021",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.445
+ },
+ {
+  "company": "WABASH NATIONAL Corp",
+  "year": "2021",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.526
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2021",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.567
+ },
+ {
+  "company": "FORUM ENERGY TECHNOLOGIES, INC.",
+  "year": "2021",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.481
+ },
+ {
+  "company": "MALIBU BOATS, INC.",
+  "year": "2021",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 2.202
+ },
+ {
+  "company": "MasterCraft Boat Holdings, Inc.",
+  "year": "2021",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.518
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2021",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.212
+ },
+ {
+  "company": "GENTEX CORP",
+  "year": "2021",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.372
+ },
+ {
+  "company": "PAR TECHNOLOGY CORP",
+  "year": "2021",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.298
+ },
+ {
+  "company": "Dorman Products, Inc.",
+  "year": "2021",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.55
+ },
+ {
+  "company": "LIFETIME BRANDS, INC",
+  "year": "2021",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.21
+ },
+ {
+  "company": "WABASH NATIONAL Corp",
+  "year": "2021",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.234
+ },
+ {
+  "company": "Simpson Manufacturing Co., Inc.",
+  "year": "2021",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.323
+ },
+ {
+  "company": "STONERIDGE INC",
+  "year": "2021",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.336
+ },
+ {
+  "company": "MasterCraft Boat Holdings, Inc.",
+  "year": "2021",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.638
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2021",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.802
+ },
+ {
+  "company": "CECO ENVIRONMENTAL CORP",
+  "year": "2021",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 1.831
+ },
+ {
+  "company": "DUCOMMUN INC /DE/",
+  "year": "2021",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 2.719
+ },
+ {
+  "company": "SUPERIOR INDUSTRIES INTERNATIONAL INC",
+  "year": "2021",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 3.272
+ },
+ {
+  "company": "TRIMAS CORP",
+  "year": "2021",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 1.745
+ },
+ {
+  "company": "NN INC",
+  "year": "2021",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 3.609
+ },
+ {
+  "company": "STONERIDGE INC",
+  "year": "2021",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 1.806
+ },
+ {
+  "company": "MATERION Corp",
+  "year": "2021",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 3.883
+ },
+ {
+  "company": "OIL STATES INTERNATIONAL, INC",
+  "year": "2021",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 7.894
+ },
+ {
+  "company": "PAR TECHNOLOGY CORP",
+  "year": "2022",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.09
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2022",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": 0.008
+ },
+ {
+  "company": "Azenta, Inc.",
+  "year": "2022",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.052
+ },
+ {
+  "company": "INNOVATE Corp.",
+  "year": "2022",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.034
+ },
+ {
+  "company": "STONERIDGE INC",
+  "year": "2022",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.041
+ },
+ {
+  "company": "NETGEAR, INC.",
+  "year": "2022",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.078
+ },
+ {
+  "company": "TPI COMPOSITES, INC",
+  "year": "2022",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.012
+ },
+ {
+  "company": "Everpure, Inc.",
+  "year": "2022",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.015
+ },
+ {
+  "company": "Blue Bird Corp",
+  "year": "2022",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.033
+ },
+ {
+  "company": "Babcock & Wilcox Enterprises, Inc.",
+  "year": "2022",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.022
+ },
+ {
+  "company": "REV Group, Inc.",
+  "year": "2022",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.03
+ },
+ {
+  "company": "Crane NXT, Co.",
+  "year": "2022",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": -0.31
+ },
+ {
+  "company": "SPX Technologies, Inc.",
+  "year": "2022",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": -1.405
+ },
+ {
+  "company": "SHYFT GROUP, INC.",
+  "year": "2022",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": -0.303
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2022",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -5.136
+ },
+ {
+  "company": "Azenta, Inc.",
+  "year": "2022",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -16.089
+ },
+ {
+  "company": "TRIUMPH GROUP INC",
+  "year": "2022",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": -0.89
+ },
+ {
+  "company": "FORUM ENERGY TECHNOLOGIES, INC.",
+  "year": "2022",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": -0.314
+ },
+ {
+  "company": "TPI COMPOSITES, INC",
+  "year": "2022",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -3.524
+ },
+ {
+  "company": "Babcock & Wilcox Enterprises, Inc.",
+  "year": "2022",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -1.546
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2022",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": -0.974
+ },
+ {
+  "company": "PAR TECHNOLOGY CORP",
+  "year": "2022",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -3.183
+ },
+ {
+  "company": "LIFETIME BRANDS, INC",
+  "year": "2022",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 2.546
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2022",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 3.235
+ },
+ {
+  "company": "NN INC",
+  "year": "2022",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 1.738
+ },
+ {
+  "company": "INNOVATE Corp.",
+  "year": "2022",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 1.069
+ },
+ {
+  "company": "Everpure, Inc.",
+  "year": "2022",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -0.886
+ },
+ {
+  "company": "Blue Bird Corp",
+  "year": "2022",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -1.816
+ },
+ {
+  "company": "Babcock & Wilcox Enterprises, Inc.",
+  "year": "2022",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": 0.44
+ },
+ {
+  "company": "DUCOMMUN INC /DE/",
+  "year": "2022",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 12.387
+ },
+ {
+  "company": "MODINE MANUFACTURING CO",
+  "year": "2022",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 11.358
+ },
+ {
+  "company": "SHYFT GROUP, INC.",
+  "year": "2022",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 9.014
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2022",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 6.988
+ },
+ {
+  "company": "Gentherm Inc",
+  "year": "2022",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 11.035
+ },
+ {
+  "company": "Azenta, Inc.",
+  "year": "2022",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 22.424
+ },
+ {
+  "company": "F5, INC.",
+  "year": "2022",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 15.889
+ },
+ {
+  "company": "AXCELIS TECHNOLOGIES INC",
+  "year": "2022",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 9.825
+ },
+ {
+  "company": "NETGEAR, INC.",
+  "year": "2022",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 27.01
+ },
+ {
+  "company": "RBC Bearings INC",
+  "year": "2022",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 29.587
+ },
+ {
+  "company": "TPI COMPOSITES, INC",
+  "year": "2022",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 11.054
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2022",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 23.401
+ },
+ {
+  "company": "DUCOMMUN INC /DE/",
+  "year": "2022",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.335
+ },
+ {
+  "company": "MODINE MANUFACTURING CO",
+  "year": "2022",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.238
+ },
+ {
+  "company": "SHYFT GROUP, INC.",
+  "year": "2022",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.291
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2022",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.143
+ },
+ {
+  "company": "Gentherm Inc",
+  "year": "2022",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.199
+ },
+ {
+  "company": "Azenta, Inc.",
+  "year": "2022",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.285
+ },
+ {
+  "company": "F5, INC.",
+  "year": "2022",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.345
+ },
+ {
+  "company": "AXCELIS TECHNOLOGIES INC",
+  "year": "2022",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.237
+ },
+ {
+  "company": "RBC Bearings INC",
+  "year": "2022",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.692
+ },
+ {
+  "company": "MasterCraft Boat Holdings, Inc.",
+  "year": "2022",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.773
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2022",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.236
+ },
+ {
+  "company": "CECO ENVIRONMENTAL CORP",
+  "year": "2022",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.252
+ },
+ {
+  "company": "MODINE MANUFACTURING CO",
+  "year": "2022",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.304
+ },
+ {
+  "company": "GENTEX CORP",
+  "year": "2022",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.17
+ },
+ {
+  "company": "SHYFT GROUP, INC.",
+  "year": "2022",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.455
+ },
+ {
+  "company": "DIGI INTERNATIONAL INC",
+  "year": "2022",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.409
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2022",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 2.504
+ },
+ {
+  "company": "Gentherm Inc",
+  "year": "2022",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.217
+ },
+ {
+  "company": "Azenta, Inc.",
+  "year": "2022",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.335
+ },
+ {
+  "company": "F5, INC.",
+  "year": "2022",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 2.064
+ },
+ {
+  "company": "BWX Technologies, Inc.",
+  "year": "2022",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.354
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2022",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.306
+ },
+ {
+  "company": "DUCOMMUN INC /DE/",
+  "year": "2022",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 2.817
+ },
+ {
+  "company": "SUPERIOR INDUSTRIES INTERNATIONAL INC",
+  "year": "2022",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 2.224
+ },
+ {
+  "company": "DIGI INTERNATIONAL INC",
+  "year": "2022",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 2.818
+ },
+ {
+  "company": "NN INC",
+  "year": "2022",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 5.647
+ },
+ {
+  "company": "COLUMBUS MCKINNON CORP",
+  "year": "2022",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 3.995
+ },
+ {
+  "company": "STONERIDGE INC",
+  "year": "2022",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 3.165
+ },
+ {
+  "company": "MATERION Corp",
+  "year": "2022",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 2.684
+ },
+ {
+  "company": "RBC Bearings INC",
+  "year": "2022",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 7.705
+ },
+ {
+  "company": "FORUM ENERGY TECHNOLOGIES, INC.",
+  "year": "2022",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 3.493
+ },
+ {
+  "company": "SUPERIOR INDUSTRIES INTERNATIONAL INC",
+  "year": "2023",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.03
+ },
+ {
+  "company": "PAR TECHNOLOGY CORP",
+  "year": "2023",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.078
+ },
+ {
+  "company": "SHYFT GROUP, INC.",
+  "year": "2023",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": 0.027
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2023",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.034
+ },
+ {
+  "company": "Azenta, Inc.",
+  "year": "2023",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": 0.019
+ },
+ {
+  "company": "INNOVATE Corp.",
+  "year": "2023",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.044
+ },
+ {
+  "company": "STONERIDGE INC",
+  "year": "2023",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.048
+ },
+ {
+  "company": "NETGEAR, INC.",
+  "year": "2023",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.035
+ },
+ {
+  "company": "TPI COMPOSITES, INC",
+  "year": "2023",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.086
+ },
+ {
+  "company": "Babcock & Wilcox Enterprises, Inc.",
+  "year": "2023",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.041
+ },
+ {
+  "company": "REV Group, Inc.",
+  "year": "2023",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.044
+ },
+ {
+  "company": "DUCOMMUN INC /DE/",
+  "year": "2023",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.505
+ },
+ {
+  "company": "MODINE MANUFACTURING CO",
+  "year": "2023",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.525
+ },
+ {
+  "company": "DIGI INTERNATIONAL INC",
+  "year": "2023",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.448
+ },
+ {
+  "company": "INNOVATE Corp.",
+  "year": "2023",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.424
+ },
+ {
+  "company": "TRIUMPH GROUP INC",
+  "year": "2023",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -0.191
+ },
+ {
+  "company": "STONERIDGE INC",
+  "year": "2023",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": 0.106
+ },
+ {
+  "company": "AXCELIS TECHNOLOGIES INC",
+  "year": "2023",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.563
+ },
+ {
+  "company": "RBC Bearings INC",
+  "year": "2023",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.54
+ },
+ {
+  "company": "FORUM ENERGY TECHNOLOGIES, INC.",
+  "year": "2023",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": 0.148
+ },
+ {
+  "company": "Babcock & Wilcox Enterprises, Inc.",
+  "year": "2023",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -1.034
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2023",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -0.733
+ },
+ {
+  "company": "CECO ENVIRONMENTAL CORP",
+  "year": "2023",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 3.509
+ },
+ {
+  "company": "PAR TECHNOLOGY CORP",
+  "year": "2023",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -3.278
+ },
+ {
+  "company": "DIGI INTERNATIONAL INC",
+  "year": "2023",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 3.252
+ },
+ {
+  "company": "LIFETIME BRANDS, INC",
+  "year": "2023",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 2.371
+ },
+ {
+  "company": "NN INC",
+  "year": "2023",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 1.15
+ },
+ {
+  "company": "INNOVATE Corp.",
+  "year": "2023",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 0.916
+ },
+ {
+  "company": "TPI COMPOSITES, INC",
+  "year": "2023",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -10.298
+ },
+ {
+  "company": "Babcock & Wilcox Enterprises, Inc.",
+  "year": "2023",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": 0.82
+ },
+ {
+  "company": "CECO ENVIRONMENTAL CORP",
+  "year": "2023",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 3.765
+ },
+ {
+  "company": "KENNAMETAL INC",
+  "year": "2023",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 0.408
+ },
+ {
+  "company": "WATTS WATER TECHNOLOGIES INC",
+  "year": "2023",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 3.005
+ },
+ {
+  "company": "TRIMAS CORP",
+  "year": "2023",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 5.802
+ },
+ {
+  "company": "Dorman Products, Inc.",
+  "year": "2023",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 9.676
+ },
+ {
+  "company": "LIFETIME BRANDS, INC",
+  "year": "2023",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 11.66
+ },
+ {
+  "company": "INNOVATE Corp.",
+  "year": "2023",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 14.585
+ },
+ {
+  "company": "TRIUMPH GROUP INC",
+  "year": "2023",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 7.411
+ },
+ {
+  "company": "AXCELIS TECHNOLOGIES INC",
+  "year": "2023",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 3.011
+ },
+ {
+  "company": "MALIBU BOATS, INC.",
+  "year": "2023",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 2.475
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2023",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 13.607
+ },
+ {
+  "company": "Arcosa, Inc.",
+  "year": "2023",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 2.088
+ },
+ {
+  "company": "CECO ENVIRONMENTAL CORP",
+  "year": "2023",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.068
+ },
+ {
+  "company": "WATTS WATER TECHNOLOGIES INC",
+  "year": "2023",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.072
+ },
+ {
+  "company": "TRIMAS CORP",
+  "year": "2023",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.107
+ },
+ {
+  "company": "Dorman Products, Inc.",
+  "year": "2023",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.12
+ },
+ {
+  "company": "Simpson Manufacturing Co., Inc.",
+  "year": "2023",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.009
+ },
+ {
+  "company": "AXCELIS TECHNOLOGIES INC",
+  "year": "2023",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.055
+ },
+ {
+  "company": "BWX Technologies, Inc.",
+  "year": "2023",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.037
+ },
+ {
+  "company": "MALIBU BOATS, INC.",
+  "year": "2023",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.182
+ },
+ {
+  "company": "ACM Research, Inc.",
+  "year": "2023",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.114
+ },
+ {
+  "company": "Arcosa, Inc.",
+  "year": "2023",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.039
+ },
+ {
+  "company": "DUCOMMUN INC /DE/",
+  "year": "2023",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.101
+ },
+ {
+  "company": "TRIMAS CORP",
+  "year": "2023",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.167
+ },
+ {
+  "company": "WABASH NATIONAL Corp",
+  "year": "2023",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.084
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2023",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.426
+ },
+ {
+  "company": "Azenta, Inc.",
+  "year": "2023",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.301
+ },
+ {
+  "company": "STONERIDGE INC",
+  "year": "2023",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.146
+ },
+ {
+  "company": "OIL STATES INTERNATIONAL, INC",
+  "year": "2023",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.046
+ },
+ {
+  "company": "FORUM ENERGY TECHNOLOGIES, INC.",
+  "year": "2023",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.055
+ },
+ {
+  "company": "BWX Technologies, Inc.",
+  "year": "2023",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.079
+ },
+ {
+  "company": "Arcosa, Inc.",
+  "year": "2023",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.243
+ },
+ {
+  "company": "DUCOMMUN INC /DE/",
+  "year": "2023",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 3.609
+ },
+ {
+  "company": "SUPERIOR INDUSTRIES INTERNATIONAL INC",
+  "year": "2023",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 10.23
+ },
+ {
+  "company": "TRIMAS CORP",
+  "year": "2023",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 2.968
+ },
+ {
+  "company": "DIGI INTERNATIONAL INC",
+  "year": "2023",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 2.094
+ },
+ {
+  "company": "LIFETIME BRANDS, INC",
+  "year": "2023",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 2.598
+ },
+ {
+  "company": "COLUMBUS MCKINNON CORP",
+  "year": "2023",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 2.901
+ },
+ {
+  "company": "STONERIDGE INC",
+  "year": "2023",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 3.286
+ },
+ {
+  "company": "MATERION Corp",
+  "year": "2023",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 2.488
+ },
+ {
+  "company": "RBC Bearings INC",
+  "year": "2023",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 3.256
+ },
+ {
+  "company": "PAR TECHNOLOGY CORP",
+  "year": "2024",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.118
+ },
+ {
+  "company": "SHYFT GROUP, INC.",
+  "year": "2024",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.031
+ },
+ {
+  "company": "WABASH NATIONAL Corp",
+  "year": "2024",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.154
+ },
+ {
+  "company": "NN INC",
+  "year": "2024",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.038
+ },
+ {
+  "company": "Azenta, Inc.",
+  "year": "2024",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.167
+ },
+ {
+  "company": "STONERIDGE INC",
+  "year": "2024",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.037
+ },
+ {
+  "company": "NETGEAR, INC.",
+  "year": "2024",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.028
+ },
+ {
+  "company": "FORUM ENERGY TECHNOLOGIES, INC.",
+  "year": "2024",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.04
+ },
+ {
+  "company": "TPI COMPOSITES, INC",
+  "year": "2024",
+  "metric": "ebitda_margin",
+  "severity": "high",
+  "value": -0.059
+ },
+ {
+  "company": "MALIBU BOATS, INC.",
+  "year": "2024",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": -0.028
+ },
+ {
+  "company": "REV Group, Inc.",
+  "year": "2024",
+  "metric": "ebitda_margin",
+  "severity": "medium",
+  "value": 0.044
+ },
+ {
+  "company": "CECO ENVIRONMENTAL CORP",
+  "year": "2024",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.497
+ },
+ {
+  "company": "DUCOMMUN INC /DE/",
+  "year": "2024",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.399
+ },
+ {
+  "company": "SUPERIOR INDUSTRIES INTERNATIONAL INC",
+  "year": "2024",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": 0.158
+ },
+ {
+  "company": "TRIMAS CORP",
+  "year": "2024",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.569
+ },
+ {
+  "company": "LIFETIME BRANDS, INC",
+  "year": "2024",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.376
+ },
+ {
+  "company": "COLUMBUS MCKINNON CORP",
+  "year": "2024",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.439
+ },
+ {
+  "company": "INNOVATE Corp.",
+  "year": "2024",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": 0.125
+ },
+ {
+  "company": "TRIUMPH GROUP INC",
+  "year": "2024",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": 0.079
+ },
+ {
+  "company": "Babcock & Wilcox Enterprises, Inc.",
+  "year": "2024",
+  "metric": "cash_conversion",
+  "severity": "high",
+  "value": -2.841
+ },
+ {
+  "company": "REV Group, Inc.",
+  "year": "2024",
+  "metric": "cash_conversion",
+  "severity": "medium",
+  "value": 0.509
+ },
+ {
+  "company": "PAR TECHNOLOGY CORP",
+  "year": "2024",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": -2.963
+ },
+ {
+  "company": "LIFETIME BRANDS, INC",
+  "year": "2024",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 2.224
+ },
+ {
+  "company": "NN INC",
+  "year": "2024",
+  "metric": "interest_cover",
+  "severity": "high",
+  "value": 0.804
+ },
+ {
+  "company": "Babcock & Wilcox Enterprises, Inc.",
+  "year": "2024",
+  "metric": "interest_cover",
+  "severity": "medium",
+  "value": 0.906
+ },
+ {
+  "company": "CECO ENVIRONMENTAL CORP",
+  "year": "2024",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 28.871
+ },
+ {
+  "company": "ENERPAC TOOL GROUP CORP",
+  "year": "2024",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 5.018
+ },
+ {
+  "company": "Crane NXT, Co.",
+  "year": "2024",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 8.899
+ },
+ {
+  "company": "SUPERIOR INDUSTRIES INTERNATIONAL INC",
+  "year": "2024",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 5.158
+ },
+ {
+  "company": "PAR TECHNOLOGY CORP",
+  "year": "2024",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 6.654
+ },
+ {
+  "company": "SHYFT GROUP, INC.",
+  "year": "2024",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 6.942
+ },
+ {
+  "company": "DIGI INTERNATIONAL INC",
+  "year": "2024",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 13.997
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2024",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 14.4
+ },
+ {
+  "company": "Azenta, Inc.",
+  "year": "2024",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 10.141
+ },
+ {
+  "company": "OIL STATES INTERNATIONAL, INC",
+  "year": "2024",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 7.602
+ },
+ {
+  "company": "Blue Bird Corp",
+  "year": "2024",
+  "metric": "dso_change_days",
+  "severity": "high",
+  "value": 11.961
+ },
+ {
+  "company": "MasterCraft Boat Holdings, Inc.",
+  "year": "2024",
+  "metric": "dso_change_days",
+  "severity": "medium",
+  "value": 6.637
+ },
+ {
+  "company": "CECO ENVIRONMENTAL CORP",
+  "year": "2024",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.391
+ },
+ {
+  "company": "Crane NXT, Co.",
+  "year": "2024",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.169
+ },
+ {
+  "company": "TRIMAS CORP",
+  "year": "2024",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.078
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2024",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.351
+ },
+ {
+  "company": "Everpure, Inc.",
+  "year": "2024",
+  "metric": "receivables_gap",
+  "severity": "medium",
+  "value": 0.053
+ },
+ {
+  "company": "BWX Technologies, Inc.",
+  "year": "2024",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 0.329
+ },
+ {
+  "company": "Blue Bird Corp",
+  "year": "2024",
+  "metric": "receivables_gap",
+  "severity": "high",
+  "value": 3.511
+ },
+ {
+  "company": "CECO ENVIRONMENTAL CORP",
+  "year": "2024",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.226
+ },
+ {
+  "company": "GENTEX CORP",
+  "year": "2024",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.078
+ },
+ {
+  "company": "Dorman Products, Inc.",
+  "year": "2024",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.07
+ },
+ {
+  "company": "CANTALOUPE, INC.",
+  "year": "2024",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.177
+ },
+ {
+  "company": "Simpson Manufacturing Co., Inc.",
+  "year": "2024",
+  "metric": "inventory_gap",
+  "severity": "medium",
+  "value": 0.067
+ },
+ {
+  "company": "F5, INC.",
+  "year": "2024",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 1.128
+ },
+ {
+  "company": "BWX Technologies, Inc.",
+  "year": "2024",
+  "metric": "inventory_gap",
+  "severity": "high",
+  "value": 0.388
+ },
+ {
+  "company": "CECO ENVIRONMENTAL CORP",
+  "year": "2024",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 3.659
+ },
+ {
+  "company": "SUPERIOR INDUSTRIES INTERNATIONAL INC",
+  "year": "2024",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 4.021
+ },
+ {
+  "company": "TRIMAS CORP",
+  "year": "2024",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 3.376
+ },
+ {
+  "company": "LIFETIME BRANDS, INC",
+  "year": "2024",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 2.924
+ },
+ {
+  "company": "COLUMBUS MCKINNON CORP",
+  "year": "2024",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 2.96
+ },
+ {
+  "company": "STONERIDGE INC",
+  "year": "2024",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 3.829
+ },
+ {
+  "company": "MATERION Corp",
+  "year": "2024",
+  "metric": "net_debt_to_ebitda",
+  "severity": "high",
+  "value": 4.277
+ },
+ {
+  "company": "MasterCraft Boat Holdings, Inc.",
+  "year": "2024",
+  "metric": "net_debt_to_ebitda",
+  "severity": "medium",
+  "value": 2.458
+ }
+]
