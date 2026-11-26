@@ -58,9 +58,9 @@ Babcock & Wilcox Enterprises: operating cash flow was negative in every flagged 
 
 Open `web/index.html` in a browser. Pick a company, see its six years of flags, and run the screen on any figures you enter.
 
-After a screen runs, **Download deck (HTML)** builds a slide deck from the same results: a verdict, the measures by year, one slide per flagged year, the questions for management, and the method and limits. It is one HTML file. It uses no AI and sends nothing anywhere, so every number on a slide is the screen's own output. Open it in a browser or print to PDF.
+After a screen runs, **Download deck (PPTX)** builds a PowerPoint file from the same results. It has an executive summary, flags by year, a flag heatmap, EBITDA margin, cash conversion, working capital, and leverage and cover against the panel, one slide per flagged year, questions and data requests, the figures used, and the method and limits. Charts and tables are native and editable. It uses no AI, and every number is the screen's own output.
 
-Tests: `node web/parity_test.js` checks the browser engine against the Python rules (365 flags in each). `node web/deck_test.js` checks every company's deck against the engine. `python3 web/browser_test.py` runs the page in a headless browser.
+Tests: `node web/parity_test.js` checks the browser engine against the Python rules (365 flags in each). `node web/deck_test.js` builds a PPTX for every company and checks it against the engine (run `npm install` first). `python3 web/browser_test.py` runs the page in a headless browser.
 
 ## How to run
 
@@ -76,7 +76,7 @@ To download the data, supply an SEC contact address (SEC requirement) through th
 
 ## How AI was used
 
-AI (Claude) drafted the data scripts, the tests, the summaries and this README. Every figure in the write-up was checked against the filing data, and one company was checked against its annual report. The method, the thresholds and the conclusions were decided by the author. Errors found and corrected are logged in `docs/blog_log.md`.
+AI (Claude) drafted the data scripts, the tests, the summaries and this README. Every figure in the write-up was checked against the filing data, and one company was checked against its annual report. The method, the thresholds and the conclusions were decided by the author. Errors found during the build were corrected in the code and tests, and the commit history records each change.
 
 ## Next steps
 
