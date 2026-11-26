@@ -1,0 +1,78 @@
+# Due Diligence Red-Flag Screen
+
+A rule-based screen of 44 US industrial companies (SEC filings, 2019 to 2024). It flags warning signs a deal team would investigate, ranks companies by how often they show them, and lists the questions to put to management.
+
+Flags are indicators for investigation, not conclusions about any company.
+
+## What it answers
+
+Which companies in a peer group show warning signs on several measures in the same year, and which should be looked at first?
+
+## Data
+
+- **Source:** SEC XBRL company facts (data.sec.gov), filed annual reports (10-K and 10-K/A).
+- **Universe:** 107 US-listed companies in SIC codes 34, 35 and 37, with 2023 revenue between $200m and $3bn. Defence and ordnance codes excluded.
+- **Panel:** 44 companies with complete core data for every year from 2019 to 2024.
+- **Excluded:** Stratasys, Mynd.ai and Arxis could not be downloaded. Not included in the results.
+- **Basis:** figures as originally reported (the earliest annual filing for each period).
+
+## Measures and rules
+
+| Measure | Definition | Flagged when |
+|---|---|---|
+| EBITDA margin | (operating income + D&A) / revenue | Bottom quarter of the panel that year |
+| Cash conversion | Operating cash flow / EBITDA | Bottom quarter |
+| Interest cover | EBITDA / interest expense | Bottom quarter |
+| Receivable days | Receivables / revenue × 365, change year on year | Top quarter |
+| Receivables growth gap | Receivables growth minus revenue growth | Top quarter (only when revenue grew) |
+| Inventory growth gap | Inventory growth minus revenue growth | Top quarter (only when revenue grew) |
+| Net debt to EBITDA | (total debt - cash) / EBITDA | Top quarter |
+
+Worst 10 percent (bottom or top, depending on the measure) is marked **high**. Worst 25 percent is marked **medium**.
+
+Growth gaps are suppressed in years when revenue falls. In those years the gap reflects the revenue fall, not a change in receivables or inventory.
+
+## Ranking
+
+Each company is ranked by the number of years in which it falls in the worst quarter on three or more measures in the same year. Companies with at least one such year form the shortlist (28 of 44).
+
+## Limits
+
+- **Peer-relative by design.** Each measure flags about a quarter of companies in every year, so the flag count is not a measure of risk. Use the ranking.
+- **Most companies carry a high flag.** 41 of 44 companies have at least one high flag, so flags alone do not separate companies. The ranking does.
+- **Leverage can be distorted.** When EBITDA is close to zero, net debt to EBITDA becomes very large (150x for one company in 2019). This affects that company's leverage flags, but its ranking holds without that year.
+- **Debt and interest data are limited.** Only 6 to 7 companies report full debt and interest data, so leverage and interest-cover results rest on a small group.
+- **EBITDA is calculated.** There is no single standard tag, so EBITDA = operating income + depreciation and amortisation.
+- **Reported figures only.** The screen does not check accounting policies or restatements beyond the filings it reads.
+- **Verification.** One company (CECO Environmental, 2022) was checked against its annual report. The rest were checked automatically against the filing data, not line by line against the reports.
+
+## Restatements and reclassifications
+
+Across the panel, 263 values changed between filings. Only 8 changes came from an amended annual report (10-K/A), which is the clear sign of a restatement. The other 255 changed between original annual reports and are mostly reclassifications, such as discontinued operations.
+
+## Worked example
+
+Babcock & Wilcox Enterprises: operating cash flow was negative in every flagged year while EBITDA was positive. In 2024, EBITDA was $41.8m and operating cash flow was –$118.7m. Interest cover was 0.82x in 2023 and 0.91x in 2024. The questions for management are in the output file.
+
+## How to run
+
+Requires Python 3 (standard library only).
+
+```
+python3 scripts/rebuild_screen.py
+```
+
+Input: `data/financials_raw.csv`, produced by `scripts/run_local.py`. Outputs: `data/ranking.csv` and `data/peer_flags.json`.
+
+To download the data, supply an SEC contact address (SEC requirement) through the environment variable `SEC_CONTACT`. The address is not stored in this repository.
+
+## How AI was used
+
+AI (Claude) drafted the data scripts, the tests, the summaries and this README. Every figure in the write-up was checked against the filing data, and one company was checked against its annual report. The method, the thresholds and the conclusions were decided by the author. Errors found and corrected are logged in `docs/blog_log.md`.
+
+## Next steps
+
+1. Run the plan credibility check on companies with published guidance.
+2. Build a web tool: enter a company's figures, see its flags.
+3. Resolve the three failed downloads to extend the panel.
+4. Replace the leverage measure with a version that handles near-zero EBITDA.

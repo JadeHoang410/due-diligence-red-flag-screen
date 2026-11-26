@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red-flag screen</title>
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dde6; --bg:#ffffff; --panel:#f5f7fa;
+          --high:#b42318; --medium:#b54708; --ok:#067647; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --ink:#e9edf5; --muted:#a4adbd; --line:#2e3646; --bg:#121722; --panel:#1a2130; }
+  }
+  :root[data-theme="dark"] { --ink:#e9edf5; --muted:#a4adbd; --line:#2e3646; --bg:#121722; --panel:#1a2130; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 28px 0 8px; }
+  p.lead, .note { color: var(--muted); margin: 4px 0 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+  label { display:block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  select, input { font: inherit; color: var(--ink); background: var(--bg); border:1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+  select { min-width: 280px; max-width: 100%; }
+  button { font: inherit; background: var(--ink); color: var(--bg); border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+  button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .row { display:flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { color: var(--muted); font-weight: 600; }
+  input.num { width: 92px; text-align: right; }
+  .summary { display:grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+  .stat { border:1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg); }
+  .stat b { display:block; font-size: 22px; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  .flag { border-left: 4px solid var(--medium); padding: 8px 12px; margin: 8px 0; background: var(--bg); }
+  .flag.high { border-left-color: var(--high); }
+  .flag .q { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .verdict { font-weight: 600; }
+  .verdict.yes { color: var(--high); }
+  .verdict.no { color: var(--ok); }
+  .disclaimer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 28px; padding-top: 10px; }
+  .hidden { display: none; }
+  @media (max-width: 600px) { select { min-width: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Red-flag screen</h1>
+  <p class="lead">Enter a company's figures, or load one of the 44 companies in the panel. The screen compares each year with the panel and shows which measures sit in the worst quarter, with a question for management on each.</p>
+
+  <h2>1. Choose a starting point</h2>
+  <div class="card">
+    <div class="row">
+      <div>
+        <label for="companySelect">Load a company from the panel</label>
+        <select id="companySelect"></select>
+      </div>
+      <button id="loadBtn" class="secondary" type="button">Load figures</button>
+      <button id="clearBtn" class="secondary" type="button">Clear grid</button>
+    </div>
+    <p class="note">Or type your own figures below. Units: millions, in one currency. EBITDA = operating income + depreciation and amortisation. Leave a cell blank if the company does not report it.</p>
+  </div>
+
+  <h2>2. Enter figures by year</h2>
+  <div class="card scroll">
+    <table id="grid">
+      <thead><tr>
+        <th>Year</th><th>Revenue</th><th>COGS</th><th>EBITDA</th><th>Operating cash flow</th>
+        <th>Receivables</th><th>Inventory</th><th>Total debt</th><th>Cash</th><th>Interest expense</th>
+      </tr></thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+  <div style="margin-top:12px"><button id="runBtn" type="button">Run screen</button></div>
+
+  <h2>3. Result</h2>
+  <div id="results"><p class="note">Run the screen to see the result.</p></div>
+
+  <p class="disclaimer">Flags are indicators to investigate, not conclusions about any company. Ranking is against 44 US industrial companies, 2019 to 2024, from SEC filings as originally reported. Peer-relative: each measure is compared with the panel in the same year. Growth gaps are switched off in years when revenue falls. Leverage is distorted when EBITDA is close to zero.</p>
+</main>
+
+<script src="panel.js"></script>
+<script src="engine.js"></script>
+<script>
+(function () {
+  var YEARS = PANEL_DATA.years;
+  var FIELDS = [
+    ["revenue", "Revenue"], ["cogs", "COGS"], ["ebitda", "EBITDA"], ["ocf", "Operating cash flow"],
+    ["receivables", "Receivables"], ["inventory", "Inventory"], ["total_debt", "Total debt"],
+    ["cash", "Cash"], ["interest", "Interest expense"]
+  ];
+  var MEASURE_LABEL = {
+    ebitda_margin: "EBITDA margin", cash_conversion: "Cash conversion", interest_cover: "Interest cover",
+    dso_change_days: "Receivable days change", receivables_gap: "Receivables growth gap",
+    inventory_gap: "Inventory growth gap", net_debt_to_ebitda: "Net debt / EBITDA"
+  };
+  var FMT = {
+    ebitda_margin: function (v) { return (v * 100).toFixed(1) + "%"; },
+    cash_conversion: function (v) { return v.toFixed(2) + "x"; },
+    interest_cover: function (v) { return v.toFixed(2) + "x"; },
+    dso_change_days: function (v) { return v.toFixed(1) + " days"; },
+    receivables_gap: function (v) { return (v * 100).toFixed(1) + " pts"; },
+    inventory_gap: function (v) { return (v * 100).toFixed(1) + " pts"; },
+    net_debt_to_ebitda: function (v) { return v.toFixed(2) + "x"; }
+  };
+
+  var gridBody = document.getElementById("gridBody");
+  var select = document.getElementById("companySelect");
+  var results = document.getElementById("results");
+
+  // Build the grid
+  YEARS.forEach(function (y) {
+    var tr = document.createElement("tr");
+    var th = document.createElement("td"); th.textContent = y; tr.appendChild(th);
+    FIELDS.forEach(function (f) {
+      var td = document.createElement("td");
+      var input = document.createElement("input");
+      input.type = "number"; input.step = "any"; input.className = "num";
+      input.dataset.year = y; input.dataset.field = f[0];
+      td.appendChild(input); tr.appendChild(td);
+    });
+    gridBody.appendChild(tr);
+  });
+
+  // Company dropdown
+  var opt0 = document.createElement("option"); opt0.value = ""; opt0.textContent = "Choose a company…";
+  select.appendChild(opt0);
+  PANEL_DATA.companies.slice().sort(function (a, b) { return a.name.localeCompare(b.name); })
+    .forEach(function (c) {
+      var o = document.createElement("option"); o.value = c.cik; o.textContent = c.name; select.appendChild(o);
+    });
+
+  function gridInputs(y, f) {
+    return gridBody.querySelector('input[data-year="' + y + '"][data-field="' + f + '"]');
+  }
+  function setGrid(company) {
+    YEARS.forEach(function (y) {
+      FIELDS.forEach(function (f) {
+        var v = company ? company.years[y][f[0]] : null;
+        gridInputs(y, f[0]).value = (v == null) ? "" : (v / 1e6).toFixed(3);
+      });
+    });
+  }
+  function readGrid() {
+    return YEARS.map(function (y) {
+      var row = { year: y };
+      FIELDS.forEach(function (f) {
+        var raw = gridInputs(y, f[0]).value;
+        row[f[0] === "ocf" ? "ocf" : f[0] === "total_debt" ? "total_debt" : f[0] === "interest" ? "interest" : f[0]] =
+          raw === "" ? null : Number(raw);
+      });
+      return row;
+    });
+  }
+
+  // Panel thresholds from the reference panel (values in dollars; ratios are unit-free)
+  var panelRows = {};
+  PANEL_DATA.companies.forEach(function (c) {
+    panelRows[c.cik] = RedFlagEngine.computeMetrics(YEARS.map(function (y) {
+      var v = c.years[y];
+      return { year: y, revenue: v.revenue, cogs: v.cogs, ebitda: v.ebitda, ocf: v.ocf,
+               receivables: v.receivables, inventory: v.inventory, total_debt: v.total_debt,
+               cash: v.cash, interest: v.interest };
+    }));
+  });
+  var THRESH = RedFlagEngine.buildThresholds(panelRows, YEARS);
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  function run() {
+    var rows = readGrid().filter(function (r) { return r.revenue != null; });
+    if (rows.length < 2) {
+      results.innerHTML = '<p class="note">Enter revenue for at least two years to run the screen.</p>';
+      return;
+    }
+    var metrics = RedFlagEngine.computeMetrics(rows);
+    var flags = RedFlagEngine.flagCompany(metrics, THRESH);
+    var high = flags.filter(function (f) { return f.severity === "high"; }).length;
+    var shortYears = RedFlagEngine.shortlistYears(flags);
+    var verdict = shortYears.length > 0
+      ? '<span class="verdict yes">Shortlist: ' + shortYears.length + ' year(s) with three or more measures in the worst quarter</span>'
+      : '<span class="verdict no">Not on the shortlist: no year with three or more measures in the worst quarter</span>';
+
+    var cols = Object.keys(MEASURE_LABEL);
+    var html = '<div class="card">' + verdict + '</div>';
+    html += '<div class="summary">' +
+      '<div class="stat"><b>' + flags.length + '</b><span>flags</span></div>' +
+      '<div class="stat"><b>' + high + '</b><span>high flags</span></div>' +
+      '<div class="stat"><b>' + shortYears.length + '</b><span>years on shortlist test</span></div></div>';
+
+    html += '<h2>Measures by year</h2><div class="scroll"><table><thead><tr><th>Year</th>';
+    cols.forEach(function (c) { html += '<th>' + MEASURE_LABEL[c] + '</th>'; });
+    html += '</tr></thead><tbody>';
+    metrics.forEach(function (m) {
+      html += '<tr><td>' + m.year + '</td>';
+      cols.forEach(function (c) { html += '<td>' + (m[c] == null ? 'n/a' : FMT[c](m[c])) + '</td>'; });
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+
+    html += '<h2>Flags and questions for management</h2>';
+    if (flags.length === 0) {
+      html += '<p class="note">No flags in the worst quarter for any measure.</p>';
+    } else {
+      flags.slice().sort(function (a, b) {
+        return a.year < b.year ? -1 : a.year > b.year ? 1 : (a.severity === "high" ? -1 : 1);
+      }).forEach(function (f) {
+        html += '<div class="flag ' + f.severity + '"><b>' + f.year + ' · ' + f.severity.toUpperCase() + ' · ' +
+          esc(MEASURE_LABEL[f.metric]) + '</b>: ' + esc(FMT[f.metric](f.value)) +
+          '<div class="q">' + esc(RedFlagEngine.QUESTIONS[f.metric]) + '</div></div>';
+      });
+    }
+    results.innerHTML = html;
+  }
+
+  document.getElementById("loadBtn").addEventListener("click", function () {
+    var cik = select.value;
+    if (!cik) return;
+    var c = PANEL_DATA.companies.filter(function (x) { return String(x.cik) === String(cik); })[0];
+    setGrid(c);
+    run();
+  });
+  document.getElementById("clearBtn").addEventListener("click", function () {
+    setGrid(null); results.innerHTML = '<p class="note">Grid cleared.</p>';
+  });
+  document.getElementById("runBtn").addEventListener("click", run);
+})();
+</script>
+</body>
+</html>
