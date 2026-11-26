@@ -54,6 +54,10 @@ Across the panel, 263 values changed between filings. Only 8 changes came from a
 
 Babcock & Wilcox Enterprises: operating cash flow was negative in every flagged year while EBITDA was positive. In 2024, EBITDA was $41.8m and operating cash flow was –$118.7m. Interest cover was 0.82x in 2023 and 0.91x in 2024. The questions for management are in the output file.
 
+## Web tool
+
+Open `web/index.html` in a browser. Pick a company, see its six years of flags, and run the screen on any figures you enter.
+
 ## How to run
 
 Requires Python 3 (standard library only).
@@ -73,6 +77,6 @@ AI (Claude) drafted the data scripts, the tests, the summaries and this README. 
 ## Next steps
 
 1. Run the plan credibility check on companies with published guidance.
-2. Build a web tool: enter a company's figures, see its flags.
+2. Add an automatic deck generator to the web tool: pick a company, get a slide deck built from its flags and filing figures, with each claim linked to its source row.
 3. Resolve the three failed downloads to extend the panel.
 4. Replace the leverage measure with a version that handles near-zero EBITDA.
