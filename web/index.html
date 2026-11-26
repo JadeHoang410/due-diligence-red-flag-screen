@@ -72,8 +72,8 @@
       <tbody id="gridBody"></tbody>
     </table>
   </div>
-  <div style="margin-top:12px" class="row"><button id="runBtn" type="button">Run screen</button><button id="deckBtn" class="secondary" type="button" disabled>Download deck (HTML)</button></div>
-  <p class="note">The deck is one HTML file with one slide per flagged year, a questions slide and a method slide. Open it in a browser, or print to PDF. It uses no AI and sends nothing anywhere: every number is the screen's own output.</p>
+  <div style="margin-top:12px" class="row"><button id="runBtn" type="button">Run screen</button><button id="deckBtn" class="secondary" type="button" disabled>Download deck (PPTX)</button></div>
+  <p class="note">The deck is a PowerPoint file with native, editable charts and tables: flags by year, a flag heatmap, EBITDA margin, cash conversion, working capital, leverage and cover against the panel, one slide per flagged year, questions and data requests, the figures used, and the method. No AI is used; every number comes from the screen.</p>
 
   <h2>3. Result</h2>
   <div id="results"><p class="note">Run the screen to see the result.</p></div>
@@ -83,6 +83,7 @@
 
 <script src="panel.js"></script>
 <script src="engine.js"></script>
+<script src="vendor/pptxgen.bundle.js"></script>
 <script src="deck.js"></script>
 <script>
 (function () {
@@ -236,11 +237,20 @@
   document.getElementById("runBtn").addEventListener("click", run);
   document.getElementById("deckBtn").addEventListener("click", function () {
     if (!lastRun) return;
-    var html = RedFlagDeck.build({
-      company: lastRun.company, metrics: lastRun.metrics, flags: lastRun.flags,
-      shortYears: lastRun.shortYears, labels: MEASURE_LABEL, fmt: FMT,
-      questions: RedFlagEngine.QUESTIONS, years: YEARS
+    var rowsDollars = readGrid().map(function (r) {
+      var out = { year: r.year };
+      ["revenue", "cogs", "ebitda", "ocf", "receivables", "inventory", "total_debt", "cash", "interest"].forEach(function (k) {
+        out[k] = r[k] == null ? null : r[k] * 1e6;
+      });
+      return out;
     });
+    var pres = RedFlagDeck.build({
+      Pptx: window.PptxGenJS, company: lastRun.company, years: YEARS,
+      metrics: lastRun.metrics, flags: lastRun.flags, shortYears: lastRun.shortYears,
+      rows: rowsDollars, thresholds: THRESH, panelMetrics: panelRows
+    });
+    pres.writeFile({ fileName: lastRun.company.replace(/[^A-Za-z0-9]+/g, "_") + "_red_flag_deck.pptx" });
+  });
     var blob = new Blob([html], { type: "text/html" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);

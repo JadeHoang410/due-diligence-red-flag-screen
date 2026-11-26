@@ -1,163 +1,380 @@
-// Deck generator for the red-flag screen.
-// Builds one self-contained HTML slide deck from the same results the screen shows.
-// No AI and no network call: every number and sentence comes from the engine output.
-// Works in the browser (global) and in Node (module.exports), so it can be tested.
+// Due-diligence deck generator for the red-flag screen.
+// Builds a PowerPoint (.pptx) with native, editable charts and tables.
+// No AI and no network call: every number, chart and headline comes from the engine output.
+// Works in the browser (global RedFlagDeck, needs PptxGenJS loaded) and in Node (module.exports).
 
 (function (root) {
-  function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
-    });
-  }
+  var NAVY = "1F2A44", GREY = "5B6475", LIGHT = "D9DDE6", BLUE = "1F4E9A", MID = "8A94A6";
+  var HIGH = "B42318", MEDC = "B54708", OKC = "067647", WHITE = "FFFFFF";
+  var HIGH_FILL = "F4C7C3", MED_FILL = "FCE8C3", PALE = "F5F7FA";
+  var FONT = "Calibri";
+  var CAP_NET_DEBT = 20; // chart ceiling for net debt / EBITDA; table shows the true value
 
-  var METHOD_LIMITS = [
-    "Peer-relative by design: each measure flags about a quarter of companies every year, so flag counts are not a risk score. Use the ranking.",
-    "Leverage can be distorted when EBITDA is close to zero, so net debt to EBITDA may be very large in those years.",
-    "Debt and interest data are limited for the panel, so leverage and interest-cover results rest on a small group.",
-    "EBITDA is calculated as operating income plus depreciation and amortisation. There is no single standard tag.",
-    "Reported figures only. The screen does not check accounting policies or restatements beyond the figures entered."
+  var LABEL = {
+    ebitda_margin: "EBITDA margin", cash_conversion: "Cash conversion", interest_cover: "Interest cover",
+    dso_change_days: "Receivable days change", receivables_gap: "Receivables growth gap",
+    inventory_gap: "Inventory growth gap", net_debt_to_ebitda: "Net debt / EBITDA"
+  };
+  var UNIT = {
+    ebitda_margin: "pct", cash_conversion: "x", interest_cover: "x", dso_change_days: "days",
+    receivables_gap: "pts", inventory_gap: "pts", net_debt_to_ebitda: "x"
+  };
+  var METRICS = ["ebitda_margin", "cash_conversion", "interest_cover", "dso_change_days",
+    "receivables_gap", "inventory_gap", "net_debt_to_ebitda"];
+  var LOW_IS_BAD = ["ebitda_margin", "cash_conversion", "interest_cover"];
+  var QUESTIONS = {
+    ebitda_margin: "What drove the margin change, and which one-off items are in EBITDA?",
+    cash_conversion: "Why is operating cash flow lagging EBITDA? Check working capital and capex.",
+    interest_cover: "How is interest covered, and what happens if EBITDA falls?",
+    dso_change_days: "Are customers paying more slowly, or have payment terms changed?",
+    receivables_gap: "Is receivables growth matched by real customer demand?",
+    inventory_gap: "Is inventory building ahead of demand? Check obsolescence provisions.",
+    net_debt_to_ebitda: "What are the debt maturities and covenant headroom?"
+  };
+  var DATA_REQUEST = {
+    ebitda_margin: "EBITDA bridge and list of one-off items, last 3 years",
+    cash_conversion: "Cash flow statement and working capital movements, last 3 years",
+    interest_cover: "Debt schedule, interest terms and covenant headroom",
+    dso_change_days: "Receivables ageing and customer payment terms",
+    receivables_gap: "Receivables by customer and any change in terms or factoring",
+    inventory_gap: "Inventory ageing and obsolescence provisions",
+    net_debt_to_ebitda: "Debt maturities, covenants and cash balances"
+  };
+  var METHOD = [
+    "Peer-relative: each measure is compared with the 44-company panel in the same year. Each measure flags about a quarter of companies every year, so flag counts are not a risk score.",
+    "Worst quarter: bottom 25% for margin, cash conversion and interest cover; top 25% for receivable days, growth gaps and leverage. High = worst 10%.",
+    "Shortlist: a year with three or more distinct measures in the worst quarter.",
+    "Growth gaps are switched off in years when revenue falls, because the gap then reflects the fall in revenue.",
+    "Leverage is distorted when EBITDA is close to zero. Chart values for net debt / EBITDA are capped at " + CAP_NET_DEBT + "x; tables show the true value.",
+    "EBITDA = operating income + depreciation and amortisation. There is no single standard tag.",
+    "Figures as originally reported (earliest annual filing). The screen does not check accounting policies or restatements beyond the figures entered.",
+    "Flags are indicators to investigate, not conclusions about the company."
   ];
 
-  // Build the deck.
-  // opts: { company, metrics, flags, shortYears, labels, fmt, questions, years }
-  //   metrics   - output of RedFlagEngine.computeMetrics (one row per year)
-  //   flags     - output of RedFlagEngine.flagCompany
-  //   shortYears- output of RedFlagEngine.shortlistYears
-  //   labels    - measure key -> label
-  //   fmt       - measure key -> formatter(value)
-  //   questions - measure key -> question for management
+  function fmt(metric, v) {
+    if (v == null) return "n/a";
+    var u = UNIT[metric];
+    if (u === "pct") return (v * 100).toFixed(1) + "%";
+    if (u === "pts") return (v * 100).toFixed(1) + " pts";
+    if (u === "days") return v.toFixed(1) + " days";
+    return v.toFixed(2) + "x";
+  }
+  function scale(metric, v) {
+    if (v == null) return null;
+    return (UNIT[metric] === "pct" || UNIT[metric] === "pts") ? v * 100 : v;
+  }
+  function median(values) {
+    var v = values.filter(function (x) { return x != null; }).sort(function (a, b) { return a - b; });
+    if (!v.length) return null;
+    var m = Math.floor(v.length / 2);
+    return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
+  }
+  function pct(x) { return x == null ? "n/a" : (x * 100).toFixed(1) + "%"; }
+  function money(v) { return v == null ? "n/a" : (v / 1e6).toFixed(1); }
+
   function build(opts) {
+    var Pptx = opts.Pptx;
     var company = opts.company || "Company";
-    var metrics = opts.metrics || [];
+    var years = opts.years;
     var flags = opts.flags || [];
     var shortYears = (opts.shortYears || []).slice().sort();
-    var labels = opts.labels;
-    var fmt = opts.fmt;
-    var questions = opts.questions;
-    var high = flags.filter(function (f) { return f.severity === "high"; }).length;
-    var years = metrics.map(function (m) { return m.year; });
-    var slides = [];
+    var metricsByYear = {};
+    (opts.metrics || []).forEach(function (m) { metricsByYear[m.year] = m; });
+    var rowsByYear = {};
+    (opts.rows || []).forEach(function (r) { rowsByYear[r.year] = r; });
+    var th = opts.thresholds || {};
+    var panel = opts.panelMetrics || {};
 
-    // 1. Title
-    slides.push(
-      '<section class="slide title">' +
-      '<h1>' + esc(company) + '</h1>' +
-      '<p class="sub">Red-flag screen, ' + esc(years[0]) + ' to ' + esc(years[years.length - 1]) + '</p>' +
-      '<p class="small">Flags are indicators to investigate, not conclusions about the company.</p>' +
-      '</section>'
-    );
-
-    // 2. Verdict
-    var verdict = shortYears.length > 0
-      ? 'On the shortlist: ' + shortYears.length + ' year(s) with three or more measures in the worst quarter.'
-      : 'Not on the shortlist: no year with three or more measures in the worst quarter.';
-    slides.push(
-      '<section class="slide">' +
-      '<h2>Verdict</h2>' +
-      '<p class="big">' + esc(verdict) + '</p>' +
-      '<div class="stats">' +
-      '<div><b>' + flags.length + '</b><span>flags</span></div>' +
-      '<div><b>' + high + '</b><span>high flags</span></div>' +
-      '<div><b>' + shortYears.length + '</b><span>years on shortlist test</span></div>' +
-      '</div>' +
-      (shortYears.length ? '<p>Shortlist years: ' + esc(shortYears.join(", ")) + '</p>' : '') +
-      '<p class="source">Source: figures entered for this company, tested against the 44-company panel for each year.</p>' +
-      '</section>'
-    );
-
-    // 3. Measures by year
-    var cols = Object.keys(labels);
-    var t = '<table><thead><tr><th>Year</th>';
-    cols.forEach(function (c) { t += '<th>' + esc(labels[c]) + '</th>'; });
-    t += '</tr></thead><tbody>';
-    metrics.forEach(function (m) {
-      t += '<tr><td>' + esc(m.year) + '</td>';
-      cols.forEach(function (c) { t += '<td>' + (m[c] == null ? 'n/a' : esc(fmt[c](m[c]))) + '</td>'; });
-      t += '</tr>';
-    });
-    t += '</tbody></table>';
-    slides.push(
-      '<section class="slide">' +
-      '<h2>Measures by year</h2>' +
-      '<div class="scroll">' + t + '</div>' +
-      '<p class="source">Source: each row is computed from the entered figures for that year.</p>' +
-      '</section>'
-    );
-
-    // 4+. One slide per year with flags
-    var flagYears = years.filter(function (y) {
-      return flags.some(function (f) { return f.year === y; });
-    });
-    flagYears.forEach(function (y) {
-      var yf = flags.filter(function (f) { return f.year === y; });
-      var items = yf.map(function (f) {
-        return '<li class="' + esc(f.severity) + '"><b>' + esc(labels[f.metric]) + '</b>: ' +
-          esc(fmt[f.metric](f.value)) + ' <span class="sev">' + esc(f.severity.toUpperCase()) + '</span></li>';
-      }).join("");
-      slides.push(
-        '<section class="slide">' +
-        '<h2>' + esc(y) + ': ' + yf.length + ' flag(s)</h2>' +
-        '<ul class="flags">' + items + '</ul>' +
-        '<p class="source">Source: the ' + esc(y) + ' row of the measures table. A flag means the measure sits in the worst quarter of the panel that year.</p>' +
-        '</section>'
-      );
-    });
-
-    // Questions for management, ordered by how often each measure was flagged
-    var counts = {};
-    flags.forEach(function (f) { counts[f.metric] = (counts[f.metric] || 0) + 1; });
-    var qKeys = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
-    if (qKeys.length) {
-      slides.push(
-        '<section class="slide">' +
-        '<h2>Questions for management</h2>' +
-        '<ol>' + qKeys.map(function (k) {
-          return '<li><b>' + esc(labels[k]) + ' (' + counts[k] + ' flag' + (counts[k] > 1 ? 's' : '') + ')</b><br>' +
-            esc(questions[k]) + '</li>';
-        }).join("") + '</ol>' +
-        '</section>'
-      );
+    function panelValue(year, metric) {
+      var vals = [];
+      Object.keys(panel).forEach(function (cik) {
+        var row = panel[cik].filter(function (m) { return m.year === year; })[0];
+        if (row && row[metric] != null) vals.push(row[metric]);
+      });
+      return vals;
+    }
+    function medianOf(year, metric) { return median(panelValue(year, metric)); }
+    function band(year, metric, which) {
+      var t = th[year] && th[year][metric];
+      return t ? t[which] : null;
+    }
+    function series(metric) { return years.map(function (y) { return metricsByYear[y] ? metricsByYear[y][metric] : null; }); }
+    function growth(key) {
+      return years.map(function (y, i) {
+        if (i === 0) return null;
+        var a = rowsByYear[years[i - 1]], b = rowsByYear[y];
+        if (!a || !b || !a[key] || b[key] == null) return null;
+        return b[key] / a[key] - 1;
+      });
+    }
+    function lastDefined(arr) {
+      for (var i = arr.length - 1; i >= 0; i--) if (arr[i] != null) return { year: years[i], value: arr[i] };
+      return null;
+    }
+    function flagsOf(y) { return flags.filter(function (f) { return f.year === y; }); }
+    function countsByMetric() {
+      var c = {};
+      flags.forEach(function (f) { c[f.metric] = (c[f.metric] || 0) + 1; });
+      return c;
+    }
+    function sevOf(y, metric) {
+      var hit = flags.filter(function (f) { return f.year === y && f.metric === metric; });
+      if (!hit.length) return null;
+      return hit.some(function (f) { return f.severity === "high"; }) ? "high" : "medium";
     }
 
+    var pres = new Pptx();
+    pres.layout = "LAYOUT_WIDE";
+    pres.title = company + " red-flag screen";
+    pres.author = "Red-flag screen";
+
+    var high = flags.filter(function (f) { return f.severity === "high"; }).length;
+    var byYearCount = years.map(function (y) { return flagsOf(y).length; });
+    var peakIdx = byYearCount.indexOf(Math.max.apply(null, byYearCount));
+    var counts = countsByMetric();
+    var topMetric = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
+    var last = years[years.length - 1];
+    var mLast = metricsByYear[last] || {};
+
+    function slideWithTitle(title, footer) {
+      var s = pres.addSlide();
+      s.slideNumber = { x: 12.4, y: 7.0, fontSize: 9, color: GREY };
+      s.addText(title, { x: 0.5, y: 0.3, w: 12.3, h: 0.9, fontFace: FONT, fontSize: 22, bold: true, color: NAVY, valign: "top" });
+      s.addShape(pres.shapes.LINE, { x: 0.5, y: 1.2, w: 12.3, h: 0, line: { color: LIGHT, width: 1 } });
+      if (footer) s.addText(footer, { x: 0.5, y: 6.95, w: 11.6, h: 0.35, fontFace: FONT, fontSize: 9, color: GREY });
+      return s;
+    }
+
+    // 1. Title
+    var t = pres.addSlide();
+    t.background = { color: NAVY };
+    t.addText(company, { x: 0.8, y: 2.3, w: 11.7, h: 1.2, fontFace: FONT, fontSize: 36, bold: true, color: WHITE });
+    t.addText("Red-flag screen, " + years[0] + " to " + last, { x: 0.8, y: 3.5, w: 11.7, h: 0.6, fontFace: FONT, fontSize: 20, color: "D9DDE6" });
+    t.addText("Indicators for investigation, not conclusions. Peer-relative against 44 US industrial companies.",
+      { x: 0.8, y: 4.3, w: 11.7, h: 0.6, fontFace: FONT, fontSize: 14, color: "D9DDE6" });
+
+    // 2. Executive summary
+    var verdictHead = shortYears.length
+      ? company + " meets the shortlist test in " + shortYears.length + " year(s): " + shortYears.join(", ")
+      : company + " does not meet the shortlist test in any year";
+    var s2 = slideWithTitle(verdictHead, "Source: figures entered for this company; panel of 44 companies, 2019 to 2024.");
+    var kpis = [
+      [String(flags.length), "flags in total"],
+      [String(high), "high flags (worst 10%)"],
+      [String(shortYears.length), "shortlist years"],
+      [topMetric ? LABEL[topMetric] : "none", "most frequent flag"]
+    ];
+    kpis.forEach(function (k, i) {
+      var x = 0.5 + i * 3.1;
+      s2.addShape(pres.shapes.RECTANGLE, { x: x, y: 1.5, w: 2.9, h: 1.4, fill: { color: PALE }, line: { color: LIGHT } });
+      s2.addText(k[0], { x: x + 0.15, y: 1.6, w: 2.6, h: 0.7, fontFace: FONT, fontSize: k[0].length > 12 ? 16 : 28, bold: true, color: NAVY, valign: "middle" });
+      s2.addText(k[1], { x: x + 0.15, y: 2.3, w: 2.6, h: 0.5, fontFace: FONT, fontSize: 12, color: GREY });
+    });
+    var bullets = [];
+    bullets.push("Shortlist test: three or more distinct measures in the worst quarter in the same year.");
+    if (shortYears.length) bullets.push("Shortlist years: " + shortYears.join(", ") + ". Start the questions for management in these years.");
+    if (peakIdx >= 0 && byYearCount[peakIdx] > 0) bullets.push("Most flags in " + years[peakIdx] + " (" + byYearCount[peakIdx] + " flags).");
+    if (mLast.ebitda_margin != null) bullets.push(last + ": EBITDA margin " + pct(mLast.ebitda_margin) + " vs panel median " + pct(medianOf(last, "ebitda_margin")) + ".");
+    if (mLast.cash_conversion != null) bullets.push(last + ": cash conversion " + fmt("cash_conversion", mLast.cash_conversion) + " (operating cash flow / EBITDA).");
+    if (mLast.net_debt_to_ebitda != null) bullets.push(last + ": net debt / EBITDA " + fmt("net_debt_to_ebitda", mLast.net_debt_to_ebitda) + ", interest cover " + fmt("interest_cover", mLast.interest_cover) + ".");
+    s2.addText(bullets.map(function (b) { return { text: b, options: { bullet: true, breakLine: true } }; }),
+      { x: 0.5, y: 3.2, w: 12.3, h: 3.5, fontFace: FONT, fontSize: 15, color: NAVY, valign: "top", paraSpaceAfter: 8 });
+
+    // 3. Flags by year (stacked bar)
+    var highByYear = years.map(function (y) { return flagsOf(y).filter(function (f) { return f.severity === "high"; }).length; });
+    var medByYear = years.map(function (y) { return flagsOf(y).filter(function (f) { return f.severity === "medium"; }).length; });
+    var s3 = slideWithTitle(peakIdx >= 0 && byYearCount[peakIdx] > 0
+      ? "Flags peak in " + years[peakIdx] + " with " + byYearCount[peakIdx] + " of " + METRICS.length + " measures"
+      : "No measure reaches the worst quarter in any year",
+      "Source: flags from the red-flag screen. High = worst 10% of the panel that year; medium = worst 25%.");
+    s3.addChart(pres.charts.BAR, [
+      { name: "High", labels: years, values: highByYear },
+      { name: "Medium", labels: years, values: medByYear }
+    ], { x: 0.5, y: 1.4, w: 12.3, h: 5.3, barDir: "col", barGrouping: "stacked", chartColors: [HIGH, MEDC],
+      showLegend: true, legendPos: "b", showValue: true, dataLabelFormatCode: "0;;;", dataLabelColor: WHITE, dataLabelFontSize: 11,
+      valAxisTitle: "Number of flags", showValAxisTitle: true, catAxisLabelFontSize: 12, valAxisLabelFontSize: 11,
+      fontFace: FONT });
+
+    // 4. Heatmap table
+    var topTwo = counts[topMetric] ? counts[topMetric] : 0;
+    var s4 = slideWithTitle(topMetric
+      ? LABEL[topMetric] + " is the most frequent flag: " + topTwo + " of " + years.length + " years"
+      : "No flags to show",
+      "Shading shows the flag in the worst quarter for that year. Values are the measure as computed from the entered figures.");
+    var header = [{ text: "Year", options: { bold: true, color: WHITE, fill: { color: NAVY } } }].concat(
+      METRICS.map(function (m) { return { text: LABEL[m], options: { bold: true, color: WHITE, fill: { color: NAVY }, align: "center" } }; }));
+    var tableRows = [header];
+    years.forEach(function (y) {
+      var row = [{ text: y, options: { bold: true, color: NAVY } }];
+      METRICS.forEach(function (m) {
+        var sev = sevOf(y, m);
+        var v = metricsByYear[y] ? metricsByYear[y][m] : null;
+        var opt = { align: "center" };
+        if (sev === "high") { opt.fill = { color: HIGH_FILL }; opt.bold = true; opt.color = HIGH; }
+        else if (sev === "medium") { opt.fill = { color: MED_FILL }; opt.color = MEDC; }
+        row.push({ text: fmt(m, v), options: opt });
+      });
+      tableRows.push(row);
+    });
+    s4.addTable(tableRows, { x: 0.5, y: 1.5, w: 12.3, colW: [1.0].concat(METRICS.map(function () { return 11.3 / METRICS.length; })),
+      fontFace: FONT, fontSize: 11, border: { type: "solid", pt: 0.5, color: LIGHT }, valign: "middle", rowH: 0.5 });
+
+    // 5-7. Trend charts vs panel
+    function compareChart(slide, metric, x, y, w, h) {
+      var cap = metric === "net_debt_to_ebitda" ? CAP_NET_DEBT : null;
+      function sc(v) {
+        var s = scale(metric, v);
+        if (s != null && cap != null && s > cap) return cap;
+        return s;
+      }
+      var company_s = series(metric).map(sc);
+      var med = years.map(function (yr) { return sc(medianOf(yr, metric)); });
+      var p25 = years.map(function (yr) { return sc(band(yr, metric, "p25")); });
+      var p75 = years.map(function (yr) { return sc(band(yr, metric, "p75")); });
+      slide.addChart(pres.charts.LINE, [
+        { name: company, labels: years, values: company_s },
+        { name: "Panel median", labels: years, values: med },
+        { name: "Panel 25th percentile", labels: years, values: p25 },
+        { name: "Panel 75th percentile", labels: years, values: p75 }
+      ], { x: x, y: y, w: w, h: h, chartColors: [BLUE, NAVY, MID, MID], lineSize: 2, lineDataSymbol: "circle",
+        lineDataSymbolSize: 6, showLegend: true, legendPos: "b", fontFace: FONT, catAxisLabelFontSize: 11,
+        valAxisLabelFontSize: 10, showValAxisTitle: true,
+        valAxisTitle: (UNIT[metric] === "pct" || UNIT[metric] === "pts") ? "%" : "x" });
+    }
+    var s5 = slideWithTitle(mLast.ebitda_margin != null
+      ? "EBITDA margin " + pct(mLast.ebitda_margin) + " in " + last + " against a panel median of " + pct(medianOf(last, "ebitda_margin"))
+      : "EBITDA margin: no data",
+      "Source: EBITDA margin = (operating income + D&A) / revenue, per year. Band = panel 25th and 75th percentile of the same year.");
+    compareChart(s5, "ebitda_margin", 0.5, 1.4, 12.3, 5.4);
+
+    var ocf = years.map(function (yr) { return rowsByYear[yr] && rowsByYear[yr].ebitda != null ? rowsByYear[yr].ebitda / 1e6 : null; });
+    var ocfv = years.map(function (yr) { return rowsByYear[yr] && rowsByYear[yr].ocf != null ? rowsByYear[yr].ocf / 1e6 : null; });
+    var cc = lastDefined(series("cash_conversion"));
+    var s6 = slideWithTitle(cc
+      ? "Operating cash flow covered " + (cc.value * 100).toFixed(0) + "% of EBITDA in " + cc.year
+      : "Cash conversion: no data",
+      "Source: EBITDA and operating cash flow as entered, $m. Cash conversion = operating cash flow / EBITDA.");
+    s6.addChart(pres.charts.BAR, [
+      { name: "EBITDA ($m)", labels: years, values: ocf },
+      { name: "Operating cash flow ($m)", labels: years, values: ocfv }
+    ], { x: 0.5, y: 1.4, w: 12.3, h: 5.4, barDir: "col", barGrouping: "clustered", chartColors: [NAVY, BLUE],
+      showLegend: true, legendPos: "b", valAxisTitle: "$m", showValAxisTitle: true, fontFace: FONT,
+      catAxisLabelFontSize: 11, valAxisLabelFontSize: 10 });
+
+    var revG = growth("revenue"), recG = growth("receivables"), invG = growth("inventory");
+    var gLast = lastDefined(revG), rgLast = lastDefined(recG);
+    var s7 = slideWithTitle(gLast && rgLast
+      ? "Receivables grew " + (rgLast.value * 100).toFixed(1) + "% against revenue growth of " + (gLast.value * 100).toFixed(1) + "% in " + rgLast.year
+      : "Working capital growth: not enough years",
+      "Source: year-on-year growth of revenue, receivables and inventory as entered. Growth gap = receivables growth minus revenue growth.");
+    s7.addChart(pres.charts.LINE, [
+      { name: "Revenue growth", labels: years, values: revG.map(function (v) { return v == null ? null : v * 100; }) },
+      { name: "Receivables growth", labels: years, values: recG.map(function (v) { return v == null ? null : v * 100; }) },
+      { name: "Inventory growth", labels: years, values: invG.map(function (v) { return v == null ? null : v * 100; }) }
+    ], { x: 0.5, y: 1.4, w: 12.3, h: 5.4, chartColors: [NAVY, HIGH, MEDC], lineSize: 2, lineDataSymbol: "circle",
+      showLegend: true, legendPos: "b", valAxisTitle: "% growth", showValAxisTitle: true, fontFace: FONT,
+      catAxisLabelFontSize: 11, valAxisLabelFontSize: 10 });
+
+    // 8. Leverage and cover
+    var s8 = slideWithTitle(mLast.net_debt_to_ebitda != null
+      ? "Net debt is " + fmt("net_debt_to_ebitda", mLast.net_debt_to_ebitda) + " EBITDA in " + last + "; interest cover " + fmt("interest_cover", mLast.interest_cover)
+      : "Leverage: no debt data for " + last,
+      "Net debt / EBITDA is capped at " + CAP_NET_DEBT + "x in the chart. Leverage is distorted when EBITDA is close to zero, so read it with EBITDA.");
+    s8.addText("Interest cover (x)", { x: 0.5, y: 1.35, w: 6, h: 0.35, fontFace: FONT, fontSize: 13, bold: true, color: NAVY });
+    compareChart(s8, "interest_cover", 0.5, 1.7, 6.0, 5.0);
+    s8.addText("Net debt / EBITDA (x)", { x: 6.8, y: 1.35, w: 6, h: 0.35, fontFace: FONT, fontSize: 13, bold: true, color: NAVY });
+    compareChart(s8, "net_debt_to_ebitda", 6.8, 1.7, 6.0, 5.0);
+
+    // 9+. One slide per flagged year
+    years.forEach(function (y) {
+      var yf = flagsOf(y);
+      if (!yf.length) return;
+      var order = { high: 0, medium: 1 };
+      yf.sort(function (a, b) { return order[a.severity] - order[b.severity]; });
+      var leads = yf.slice(0, 2).map(function (f) { return LABEL[f.metric].toLowerCase(); }).join(" and ");
+      var sY = slideWithTitle(y + ": " + yf.length + (yf.length === 1 ? " measure" : " measures") + " in the worst quarter, led by " + leads,
+        "Source: the " + y + " row of the measures table. Panel values are the same year across 44 companies.");
+      var rows = [[
+        { text: "Measure", options: { bold: true, color: WHITE, fill: { color: NAVY } } },
+        { text: "Value", options: { bold: true, color: WHITE, fill: { color: NAVY }, align: "center" } },
+        { text: "Panel median", options: { bold: true, color: WHITE, fill: { color: NAVY }, align: "center" } },
+        { text: "Worst-quarter cut-off", options: { bold: true, color: WHITE, fill: { color: NAVY }, align: "center" } },
+        { text: "Severity", options: { bold: true, color: WHITE, fill: { color: NAVY }, align: "center" } }
+      ]];
+      yf.forEach(function (f) {
+        var lowBad = LOW_IS_BAD.indexOf(f.metric) >= 0;
+        var cut = lowBad ? (f.severity === "high" ? band(y, f.metric, "p10") : band(y, f.metric, "p25"))
+                         : (f.severity === "high" ? band(y, f.metric, "p90") : band(y, f.metric, "p75"));
+        var cutText = (lowBad ? "at or below " : "at or above ") + fmt(f.metric, cut) +
+          (f.severity === "high" ? " (worst 10%)" : " (worst 25%)");
+        var sevColor = f.severity === "high" ? HIGH : MEDC;
+        rows.push([
+          { text: LABEL[f.metric], options: { bold: true, color: NAVY } },
+          { text: fmt(f.metric, f.value), options: { align: "center" } },
+          { text: fmt(f.metric, medianOf(y, f.metric)), options: { align: "center" } },
+          { text: cutText, options: { align: "center" } },
+          { text: f.severity.toUpperCase(), options: { align: "center", bold: true, color: sevColor } }
+        ]);
+      });
+      sY.addTable(rows, { x: 0.5, y: 1.5, w: 12.3, colW: [3.3, 2.0, 2.2, 3.4, 1.4], fontFace: FONT, fontSize: 12,
+        border: { type: "solid", pt: 0.5, color: LIGHT }, valign: "middle", rowH: 0.55 });
+      sY.addText("Question for management on each flag is on the questions slide.",
+        { x: 0.5, y: 1.5 + 0.55 * (rows.length + 1) + 0.3, w: 12.3, h: 0.4, fontFace: FONT, fontSize: 12, color: GREY, italic: true });
+    });
+
+    // Questions and data requests
+    var qKeys = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    if (qKeys.length) {
+      var sq = slideWithTitle("Ask management about " + qKeys.length + " measure(s), starting with " + LABEL[qKeys[0]].toLowerCase(),
+        "Questions are fixed wording for each measure. Data requests are what a deal team would ask for to test each flag.");
+      var qRows = [[
+        { text: "Measure", options: { bold: true, color: WHITE, fill: { color: NAVY } } },
+        { text: "Flags", options: { bold: true, color: WHITE, fill: { color: NAVY }, align: "center" } },
+        { text: "Question for management", options: { bold: true, color: WHITE, fill: { color: NAVY } } },
+        { text: "Data to request", options: { bold: true, color: WHITE, fill: { color: NAVY } } }
+      ]];
+      qKeys.forEach(function (k) {
+        qRows.push([
+          { text: LABEL[k], options: { bold: true, color: NAVY } },
+          { text: String(counts[k]), options: { align: "center" } },
+          { text: QUESTIONS[k] },
+          { text: DATA_REQUEST[k] }
+        ]);
+      });
+      sq.addTable(qRows, { x: 0.5, y: 1.5, w: 12.3, colW: [2.6, 0.9, 4.9, 3.9], fontFace: FONT, fontSize: 11,
+        border: { type: "solid", pt: 0.5, color: LIGHT }, valign: "middle" });
+    }
+
+    // Appendix: inputs
+    var sa = slideWithTitle("Appendix: figures used in the screen ($m, as entered)",
+      "Source: figures entered for this company. Revenue, EBITDA, operating cash flow, receivables, inventory, debt, cash and interest expense.");
+    var aHead = ["Year", "Revenue", "EBITDA", "Op. cash flow", "Receivables", "Inventory", "Total debt", "Cash", "Interest"];
+    var aRows = [aHead.map(function (h) { return { text: h, options: { bold: true, color: WHITE, fill: { color: NAVY }, align: h === "Year" ? "left" : "center" } }; })];
+    years.forEach(function (y) {
+      var r = rowsByYear[y] || {};
+      aRows.push([
+        { text: y, options: { bold: true, color: NAVY } },
+        { text: money(r.revenue), options: { align: "center" } },
+        { text: money(r.ebitda), options: { align: "center" } },
+        { text: money(r.ocf), options: { align: "center" } },
+        { text: money(r.receivables), options: { align: "center" } },
+        { text: money(r.inventory), options: { align: "center" } },
+        { text: money(r.total_debt), options: { align: "center" } },
+        { text: money(r.cash), options: { align: "center" } },
+        { text: money(r.interest), options: { align: "center" } }
+      ]);
+    });
+    sa.addTable(aRows, { x: 0.5, y: 1.5, w: 12.3, fontFace: FONT, fontSize: 12, border: { type: "solid", pt: 0.5, color: LIGHT }, valign: "middle", rowH: 0.45 });
+
     // Method and limits
-    slides.push(
-      '<section class="slide">' +
-      '<h2>Method and limits</h2>' +
-      '<ul>' + METHOD_LIMITS.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join("") + '</ul>' +
-      '<p class="source">Panel: 44 US industrial companies, SEC filings 2019 to 2024, as originally reported.</p>' +
-      '</section>'
-    );
+    var sm = slideWithTitle("Method, definitions and limits", "Panel: 44 US industrial companies, SEC filings 2019 to 2024, as originally reported.");
+    sm.addText(METHOD.map(function (l) { return { text: l, options: { bullet: true, breakLine: true } }; }),
+      { x: 0.5, y: 1.4, w: 12.3, h: 5.4, fontFace: FONT, fontSize: 13, color: NAVY, valign: "top", paraSpaceAfter: 6 });
 
-    return wrap(company, slides);
+    return pres;
   }
 
-  function wrap(company, slides) {
-    return '<!doctype html><html lang="en"><head><meta charset="utf-8">' +
-      '<meta name="viewport" content="width=device-width, initial-scale=1">' +
-      '<title>' + esc(company) + ': red-flag deck</title><style>' + CSS + '</style></head><body>' +
-      slides.join("\n") + '</body></html>';
-  }
-
-  var CSS = [
-    ":root{--ink:#1d2433;--muted:#5b6475;--line:#d9dde6;--bg:#ffffff;--high:#b42318;--medium:#b54708;}",
-    "body{margin:0;background:#eef1f5;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);}",
-    ".slide{background:var(--bg);width:min(960px,94vw);aspect-ratio:16/9;margin:24px auto;padding:48px 56px;box-sizing:border-box;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.12);overflow:hidden;display:flex;flex-direction:column;}",
-    "h1{font-size:40px;margin:auto 0 8px;}h2{font-size:28px;margin:0 0 16px;}",
-    ".sub{font-size:20px;color:var(--muted);margin:0 0 16px;}",
-    ".big{font-size:24px;font-weight:600;}",
-    ".small,.source{font-size:13px;color:var(--muted);margin-top:auto;}",
-    ".stats{display:flex;gap:24px;margin:20px 0;}.stats div{border:1px solid var(--line);border-radius:8px;padding:12px 16px;}",
-    ".stats b{display:block;font-size:28px;}.stats span{color:var(--muted);font-size:13px;}",
-    "table{border-collapse:collapse;width:100%;font-size:14px;}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;white-space:nowrap;}th:first-child,td:first-child{text-align:left;}",
-    ".scroll{overflow-x:auto;}",
-    "ul.flags{list-style:none;padding:0;}ul.flags li{border-left:4px solid var(--medium);padding:8px 12px;margin:8px 0;font-size:18px;}",
-    "ul.flags li.high{border-left-color:var(--high);}.sev{font-size:12px;color:var(--muted);margin-left:8px;}",
-    "ol li{margin:10px 0;}ol li b{font-weight:600;}",
-    "@media print{body{background:#fff}.slide{margin:0;box-shadow:none;width:100%;height:100vh;page-break-after:always;border-radius:0;}}",
-    "@media (max-width:600px){.slide{padding:24px;}h1{font-size:30px;}h2{font-size:22px;}}"
-  ].join("");
-
-  var api = { build: build, METHOD_LIMITS: METHOD_LIMITS };
+  var api = { build: build, LABEL: LABEL, METHOD: METHOD, CAP_NET_DEBT: CAP_NET_DEBT };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.RedFlagDeck = api;
 })(typeof window !== "undefined" ? window : this);
