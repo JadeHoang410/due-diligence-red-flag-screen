@@ -113,6 +113,78 @@ check(partial.warnings.some((w) => /'ebitda'/.test(w)), "partial: missing EBITDA
 const tmpl = fromCsv(Upload.templateCsv(YEARS));
 check(tmpl.errors.some((e) => /two years/.test(e)), "template: blank template should ask for revenue");
 
+// 8. Capital IQ export: a synthetic workbook with the same layout (title in A5, units in A7, periods in row 15,
+// labels in column A). Figures are invented; the real exports are licensed and are not stored in the repo.
+function ciqWorkbook(opts) {
+  opts = opts || {};
+  var textHeaders = ["12 months\nDec-31-2021", "12 months\nDec-31-2022", "Reclassified\n12 months\nDec-31-2023",
+    "12 months\nDec-31-2024", "12 months\nDec-31-2025", "LTM\n12 months\nSep-30-2026"];
+  var serialHeaders = [44561, 44926, 45291, 45657, 46022, 46295]; // 31 Dec 2021 ... 30 Sep 2026
+  function sheet(title, units, headers, lines) {
+    var rows = [];
+    for (var i = 0; i < 15; i++) rows.push([]);
+    rows[4] = [title];
+    rows[6] = [units];
+    rows[14] = [""].concat(headers);
+    lines.forEach(function (l) { rows.push([l[0]].concat(l[1])); });
+    return XLSX.utils.aoa_to_sheet(rows);
+  }
+  var title = "Test Industrial Ltd. (NASDAQ:TST) > Financials > Income Statement";
+  var units = "In Millions of the reported currency, except per share items.";
+  var isLines = [
+    ["  Total Revenue", [100, 110, 120, 130, 140, 150]],
+    ["  Cost Of Goods Sold", [60, 65, 70, 75, 80, 85]],
+    ["  Operating Income", [10, 12, 14, "NA", 16, 17]],
+    ["Interest Expense", [-2, -2.5, -3, -3.5, -4, -4.5]]
+  ];
+  if (opts.bank) isLines.push(["Net Interest Income", [1, 1, 1, 1, 1, 1]]);
+  var wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, sheet(title, opts.thousands ? "In Thousands of the reported currency" : units, textHeaders, isLines), "Income Statement");
+  XLSX.utils.book_append_sheet(wb, sheet("Test Industrial Ltd. (NASDAQ:TST) > Financials > Balance Sheet", units, serialHeaders, [
+    ["  Cash And Equivalents", [5, 6, 7, 8, 9, 10]],
+    ["  Total Receivables", [20, 22, 24, 26, 28, 30]],
+    ["  Inventory", [8, 8, 9, 9, 10, 10]],
+    ["  Total Debt", [40, 41, 42, 43, 44, 45]]
+  ]), "Balance Sheet");
+  XLSX.utils.book_append_sheet(wb, sheet("Test Industrial Ltd. (NASDAQ:TST) > Financials > Cash Flow", units, textHeaders, [
+    ["  Depreciation & Amort., Total", [5, 5, 6, 6, 7, 7]],
+    ["  Cash from Ops.", [9, 10, 11, 12, 13, 14]]
+  ]), "Cash Flow");
+  return XLSX.read(XLSX.write(wb, { type: "buffer", bookType: "xlsx" }), { type: "buffer" });
+}
+
+const ciq = Upload.parseWorkbook(XLSX, ciqWorkbook(), { years: YEARS, panelCompanies: [] });
+check(ciq.errors.length === 0, "capiq: unexpected errors " + JSON.stringify(ciq.errors));
+check(ciq.company === "Test Industrial Ltd.", "capiq: company name read from the title, got '" + ciq.company + "'");
+check(ciq.rows.map((r) => r.year).join(",") === "2021,2022,2023,2024", "capiq: expected 2021 to 2024 (LTM and 2025 skipped), got " + ciq.rows.map((r) => r.year));
+const c22 = ciq.rows.filter((r) => r.year === "2022")[0];
+check(c22.revenue === 110 && c22.cogs === 65, "capiq: revenue or COGS wrong");
+check(c22.ebitda === 17, "capiq: EBITDA should be operating income 12 + D&A 5 = 17, got " + c22.ebitda);
+check(c22.ocf === 10 && c22.receivables === 22 && c22.inventory === 8, "capiq: cash flow or balance sheet values wrong (serial-date columns?)");
+check(c22.total_debt === 41 && c22.cash === 6, "capiq: debt or cash wrong");
+check(c22.interest === 2.5, "capiq: interest should be shown as a positive 2.5, got " + c22.interest);
+check(ciq.rows.filter((r) => r.year === "2024")[0].ebitda === null, "capiq: 'NA' operating income should leave EBITDA blank");
+check(ciq.warnings.some((w) => /2019: no row/.test(w)), "capiq: missing 2019 not reported");
+check(ciq.warnings.some((w) => /Skipped 2025/.test(w)), "capiq: skipped 2025 not reported");
+check(ciq.mapping.length === 10 && ciq.mapping.every((m) => m.found), "capiq: every line should be found in this layout");
+check(ciq.source === "Capital IQ export", "capiq: source not set");
+
+const bankRes = Upload.parseWorkbook(XLSX, ciqWorkbook({ bank: true }), { years: YEARS, panelCompanies: [] });
+check(bankRes.errors.some((e) => /bank export/.test(e)), "capiq: bank export should be refused");
+check(bankRes.rows.length === 0, "capiq: bank export should load no rows");
+
+const thou = Upload.parseWorkbook(XLSX, ciqWorkbook({ thousands: true }), { years: YEARS, panelCompanies: [] });
+check(thou.errors.some((e) => /thousands/.test(e)), "capiq: thousands should be refused");
+
+// Basis check against the panel: receivables 22 vs panel 16 is +37.5% (flagged); revenue 110 vs 110 is not.
+const panelCo = { name: "TEST INDUSTRIAL LTD", years: { 2022: { revenue: 110e6, receivables: 16e6, total_debt: 41e6 } } };
+const withPanel = Upload.parseWorkbook(XLSX, ciqWorkbook(), { years: YEARS, panelCompanies: [panelCo] });
+check(withPanel.panelMatch === "TEST INDUSTRIAL LTD", "basis: company not matched to panel by name");
+const recvDiff = withPanel.basis.filter((d) => d.field === "receivables");
+check(recvDiff.length === 1 && Math.abs(recvDiff[0].pct - 0.375) < 1e-9, "basis: receivables difference should be +37.5%");
+check(!withPanel.basis.some((d) => d.field === "revenue"), "basis: revenue matches the panel and should not be listed");
+check(!withPanel.basis.some((d) => d.field === "total_debt"), "basis: total debt matches the panel and should not be listed");
+
 console.log(failures === 0
   ? "upload tests passed"
   : failures + " upload test failure(s)");

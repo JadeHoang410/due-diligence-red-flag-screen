@@ -1,4 +1,5 @@
 // Reads a company's figures from a CSV or Excel file and checks them before the screen runs.
+// Accepts the screen's own template, or a Capital IQ export (Income Statement, Balance Sheet and Cash Flow sheets).
 // Works in the browser (global RedFlagUpload, with SheetJS loaded) and in Node (module.exports).
 // Figures are in millions, as the grid expects. Nothing leaves the browser.
 
@@ -23,6 +24,28 @@
   var FIELDS = ["revenue", "cogs", "ebitda", "ocf", "receivables", "inventory", "total_debt", "cash", "interest"];
   var TEMPLATE_HEADER = ["year", "company", "revenue", "cogs", "ebitda", "operating_income", "depreciation_amortisation",
     "operating_cash_flow", "receivables", "inventory", "total_debt", "cash", "interest_expense"];
+
+  // Capital IQ: the three statement sheets, and the line each template field is read from.
+  // field = template header name. negate: Capital IQ shows interest expense as a negative number.
+  var CAPIQ_SHEETS = ["Income Statement", "Balance Sheet", "Cash Flow"];
+  var CAPIQ_LINES = [
+    { field: "revenue", sheet: "Income Statement", label: "Total Revenue" },
+    { field: "cogs", sheet: "Income Statement", label: "Cost Of Goods Sold" },
+    { field: "operating_income", sheet: "Income Statement", label: "Operating Income" },
+    { field: "interest_expense", sheet: "Income Statement", label: "Interest Expense", negate: true },
+    { field: "depreciation_amortisation", sheet: "Cash Flow", label: "Depreciation & Amort., Total" },
+    { field: "operating_cash_flow", sheet: "Cash Flow", label: "Cash from Ops." },
+    { field: "receivables", sheet: "Balance Sheet", label: "Total Receivables" },
+    { field: "inventory", sheet: "Balance Sheet", label: "Inventory" },
+    { field: "total_debt", sheet: "Balance Sheet", label: "Total Debt" },
+    { field: "cash", sheet: "Balance Sheet", label: "Cash And Equivalents" }
+  ];
+  // Bank statements carry these lines. The screen does not cover banks.
+  var BANK_LABELS = ["Net Interest Income", "Provision For Loan Losses", "Total Interest Expense"];
+  // Used when comparing an uploaded company with the panel.
+  var COMPARED = { revenue: "Revenue", cogs: "COGS", ebitda: "EBITDA", ocf: "Operating cash flow",
+    receivables: "Receivables", inventory: "Inventory", total_debt: "Total debt", cash: "Cash", interest: "Interest expense" };
+  var BASIS_THRESHOLD = 0.05;
 
   function norm(h) { return String(h == null ? "" : h).toLowerCase().replace(/[^a-z0-9]/g, ""); }
 
@@ -125,8 +148,155 @@
     return { company: company, rows: rows, errors: errors, warnings: warnings };
   }
 
-  // Parses a SheetJS workbook (from XLSX.read) using its first sheet.
+  // ---- Capital IQ export ----
+
+  function isCapIq(workbook) {
+    return !!workbook && !!workbook.Sheets && CAPIQ_SHEETS.every(function (n) { return !!workbook.Sheets[n]; });
+  }
+
+  function sheetRows(XLSX, workbook, name) {
+    return XLSX.utils.sheet_to_json(workbook.Sheets[name], { header: 1, defval: null, raw: true, blankrows: true, range: 0 });
+  }
+
+  function labelOf(cell) { return cell == null ? "" : String(cell).trim(); }
+
+  // Year of a header cell that is a 31 December period end: "...Dec-31-2021" text or an Excel date serial.
+  function periodYear(cell) {
+    if (typeof cell === "number") {
+      if (cell < 40000 || cell > 60000) return null;
+      var d = new Date(Math.round((cell - 25569) * 86400000));
+      return d.getUTCMonth() === 11 && d.getUTCDate() === 31 ? String(d.getUTCFullYear()) : null;
+    }
+    var m = /Dec-31-(\d{4})/.exec(String(cell == null ? "" : cell));
+    return m ? m[1] : null;
+  }
+
+  // Finds the period header row of a statement sheet. Returns {year: column index}.
+  function findPeriods(rows) {
+    for (var r = 0; r < Math.min(rows.length, 30); r++) {
+      var cols = {}, n = 0;
+      (rows[r] || []).forEach(function (cell, c) {
+        var y = periodYear(cell);
+        if (y && !(y in cols)) { cols[y] = c; n++; }
+      });
+      if (n >= 2) return cols;
+    }
+    return {};
+  }
+
+  // Label -> first row index, reading the label in column A.
+  function labelIndex(rows) {
+    var idx = {};
+    rows.forEach(function (row, r) {
+      var lab = labelOf(row && row[0]);
+      if (lab && !(lab in idx)) idx[lab] = r;
+    });
+    return idx;
+  }
+
+  // Reads a Capital IQ workbook into the grid structure.
+  function parseCapIq(XLSX, workbook, opts) {
+    var years = (opts && opts.years) || [];
+    var out = { company: "", rows: [], errors: [], warnings: [], source: "Capital IQ export", mapping: [], basis: [], panelMatch: "" };
+    var sheets = {}, periods = {}, index = {};
+    CAPIQ_SHEETS.forEach(function (n) {
+      sheets[n] = sheetRows(XLSX, workbook, n);
+      periods[n] = findPeriods(sheets[n]);
+      index[n] = labelIndex(sheets[n]);
+    });
+
+    var is = sheets["Income Statement"];
+    var title = labelOf(is[4] && is[4][0]);
+    var m = /^(.*?)\s*\(/.exec(title);
+    out.company = m ? m[1].trim() : title.split(" > ")[0].trim();
+    var units = labelOf(is[6] && is[6][0]);
+    if (/thousand/i.test(units)) out.errors.push("This export is in thousands. Re-export in millions, because the screen takes millions.");
+
+    // Bank statements have net interest income and loan provisions, not the corporate lines the screen needs.
+    var bank = BANK_LABELS.filter(function (l) { return l in index["Income Statement"]; });
+    if (bank.length) {
+      out.errors.push("This is a bank export (it has " + bank.join(", ") + "). The screen covers non-financial companies, so bank figures are not loaded.");
+      return out;
+    }
+
+    // Years found on any statement, limited to the panel years.
+    var found = {};
+    CAPIQ_SHEETS.forEach(function (n) { Object.keys(periods[n]).forEach(function (y) { found[y] = true; }); });
+    var allYears = Object.keys(found).sort();
+    var inScope = allYears.filter(function (y) { return !years.length || years.indexOf(y) >= 0; });
+    var outside = allYears.filter(function (y) { return years.length && years.indexOf(y) < 0; });
+    if (outside.length) out.warnings.push("Skipped " + outside.join(", ") + " (outside the panel years, or not a 31 December year-end).");
+
+    CAPIQ_LINES.forEach(function (spec) {
+      var found = index[spec.sheet][spec.label] !== undefined;
+      out.mapping.push({ field: spec.field, label: spec.label, sheet: spec.sheet, found: found });
+      if (!found) out.warnings.push("Capital IQ line '" + spec.label + "' not found on " + spec.sheet + "; left blank.");
+    });
+
+    var table = [TEMPLATE_HEADER.slice()];
+    inScope.forEach(function (y) {
+      var obj = { year: y, company: out.company };
+      CAPIQ_LINES.forEach(function (spec) {
+        var r = index[spec.sheet][spec.label];
+        var col = periods[spec.sheet][y];
+        var v = null;
+        if (r !== undefined && col !== undefined) {
+          var n = toNumber(sheets[spec.sheet][r][col]);
+          if (n.error) out.warnings.push(y + ", " + spec.label + ": " + n.error + "; left blank.");
+          else if (n.value != null) v = spec.negate ? -n.value : n.value;
+        }
+        obj[spec.field] = v;
+      });
+      table.push(TEMPLATE_HEADER.map(function (h) { return obj[h] == null ? "" : obj[h]; }));
+    });
+
+    var parsed = parseRows(table, { years: years });
+    out.rows = parsed.rows;
+    out.company = parsed.company || out.company;
+    out.errors = out.errors.concat(parsed.errors);
+    out.warnings = out.warnings.concat(parsed.warnings);
+    return out;
+  }
+
+  // Compares converted figures with the panel's figures for the same company (panel values are in dollars).
+  function compareWithPanel(rows, panelCompany) {
+    var diffs = [];
+    rows.forEach(function (r) {
+      var p = panelCompany.years && panelCompany.years[r.year];
+      if (!p) return;
+      Object.keys(COMPARED).forEach(function (f) {
+        if (r[f] == null || p[f] == null || p[f] === 0) return;
+        var panel = p[f] / 1e6;
+        var pct = r[f] / panel - 1;
+        if (Math.abs(pct) > BASIS_THRESHOLD) {
+          diffs.push({ year: r.year, field: f, label: COMPARED[f], upload: r[f], panel: panel, pct: pct });
+        }
+      });
+    });
+    return diffs;
+  }
+
+  function findPanelCompany(companies, name) {
+    var key = norm(name);
+    if (!key || !companies) return null;
+    for (var i = 0; i < companies.length; i++) {
+      if (norm(companies[i].name) === key) return companies[i];
+    }
+    return null;
+  }
+
+  // Parses a SheetJS workbook. A Capital IQ export is detected by its statement sheets; otherwise the first sheet is used.
   function parseWorkbook(XLSX, workbook, opts) {
+    opts = opts || {};
+    if (isCapIq(workbook)) {
+      var res = parseCapIq(XLSX, workbook, opts);
+      var panelCo = findPanelCompany(opts.panelCompanies, res.company);
+      if (panelCo && res.rows.length) {
+        res.panelMatch = panelCo.name;
+        res.basis = compareWithPanel(res.rows, panelCo);
+      }
+      return res;
+    }
     var sheet = workbook.Sheets[workbook.SheetNames[0]];
     var table = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: null, raw: true, blankrows: false });
     return parseRows(table, opts);
@@ -140,7 +310,8 @@
   }
 
   var api = { parseRows: parseRows, parseWorkbook: parseWorkbook, templateCsv: templateCsv,
-    TEMPLATE_HEADER: TEMPLATE_HEADER, toNumber: toNumber };
+    TEMPLATE_HEADER: TEMPLATE_HEADER, toNumber: toNumber,
+    isCapIq: isCapIq, parseCapIq: parseCapIq, compareWithPanel: compareWithPanel, findPanelCompany: findPanelCompany };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.RedFlagUpload = api;
 })(typeof window !== "undefined" ? window : this);
