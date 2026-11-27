@@ -58,7 +58,7 @@ Babcock & Wilcox Enterprises: operating cash flow was negative in every flagged 
 
 Open `web/index.html` in a browser. Pick a company, see its six years of flags, and run the screen on any figures you enter.
 
-Join the waitlist for the paid version: https://forms.gle/3JwTj2CfQwpWjHLE8 . The screen and the deck generator stay free.
+Join the waitlist for the paid version: https://form.typeform.com/to/hSjUpTxt . The screen and the deck generator stay free.
 
 After a screen runs, **Download deck (PPTX)** builds a PowerPoint file from the same results. It has an executive summary, flags by year, a flag heatmap, EBITDA margin, cash conversion, working capital, and leverage and cover against the panel, one slide per flagged year, questions and data requests, the figures used, and the method and limits. Charts and tables are native and editable. It uses no AI, and every number is the screen's own output.
 
