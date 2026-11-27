@@ -16,6 +16,13 @@ Which companies in a peer group show warning signs on several measures in the sa
 - **Excluded:** Stratasys, Mynd.ai and Arxis could not be downloaded. Not included in the results.
 - **Basis:** figures as originally reported (the earliest annual filing for each period).
 
+## Who it covers
+
+- **In scope:** US-listed industrial companies in SIC codes 34, 35 and 37, with revenue between $200m and $3bn, reporting 2019 to 2024. The peer thresholds are set from the 44 companies in this group.
+- **Not covered:** banks and other financial companies. A Capital IQ bank export is refused on upload. A bank entered by hand through the template is not detected, so check the company fits before you read the results.
+- **Outside the group:** the peer comparison is not like-for-like. The screen does not check size or sector for you. Read results as a rough guide only.
+- **Missing lines:** measures that need a line the company does not report (for example receivables or inventory, which many service and software companies lack) are skipped, so such companies get fewer flags. A missing measure is not a clean result.
+
 ## Measures and rules
 
 | Measure | Definition | Flagged when |
