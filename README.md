@@ -58,7 +58,7 @@ Babcock & Wilcox Enterprises: operating cash flow was negative in every flagged 
 
 Open the live page at https://jadehoang410.github.io/due-diligence-red-flag-screen/ . Pick a company, see the verdict, KPIs, six charts against the panel, the flag heatmap and the questions for management on one dashboard. Run the screen on any figures you enter, or upload a file. To run it offline, download the repository and open `docs/index.html` in a browser.
 
-To screen your own company, download the template (CSV), enter one row per year in millions, and upload the file (CSV or Excel). The page checks the file and lists any errors before anything is loaded. Missing fields are allowed; measures that need them are skipped. Nothing is uploaded to a server.
+To screen your own company, either download the template (CSV), enter one row per year in millions, and upload the file (CSV or Excel), or upload a Capital IQ export of the Income Statement, Balance Sheet and Cash Flow sheets in millions. The page reads the export, matches the lines it needs, and says which lines it could not find. Bank exports are refused, because the screen covers non-financial companies. Capital IQ figures can differ from the peer panel, which uses SEC filing figures. For a company in the panel, the page lists every line that differs by more than 5%. The page checks the file and lists any errors before anything is loaded. Missing fields are allowed; measures that need them are skipped. Nothing is uploaded to a server.
 
 
 Join the waitlist for the paid version: https://form.typeform.com/to/hSjUpTxt . The screen and the deck generator stay free.

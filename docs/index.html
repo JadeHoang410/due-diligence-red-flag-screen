@@ -89,9 +89,9 @@
       <div class="or">or</div>
       <div class="path">
         <h3>B. Upload your own figures</h3>
-        <p class="note">One row per year, in millions. Download the template, fill it in, then upload it.</p>
+        <p class="note">Upload a Capital IQ export (Income Statement, Balance Sheet and Cash Flow sheets, in millions), or fill in the template: one row per year, in millions.</p>
         <div class="actions"><button id="templateLink" class="secondary" type="button">Download template (CSV)</button></div>
-        <label for="uploadFile">Choose a file (CSV or Excel)</label>
+        <label for="uploadFile">Choose a file (CSV, Excel or Capital IQ export)</label>
         <input id="uploadFile" type="file" accept=".csv,.xlsx,.xls">
         <div id="uploadMsg" class="file-msg"></div>
       </div>
@@ -471,7 +471,19 @@
     if (parsed.company) nameInput.value = parsed.company;
     var warn = parsed.warnings.length
       ? "<ul>" + parsed.warnings.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" : "";
-    msg.innerHTML = '<div class="flag"><b>Figures loaded for ' + parsed.rows.length + " year(s). Check them in step 2, then click Run screen.</b>" + warn + "</div>";
+    var source = parsed.source ? '<p class="note">Source: ' + esc(parsed.source) + ".</p>" : "";
+    var basis = "";
+    if (parsed.basis && parsed.basis.length) {
+      basis = '<p><b>Figures that differ from the peer panel by more than 5%</b></p>' +
+        '<p class="note">The peer panel uses SEC filing figures. This file uses Capital IQ figures. For these lines, this company is on a different basis from its peers, so read the related flags with that in mind.</p><ul>' +
+        parsed.basis.map(function (d) {
+          var sign = d.pct > 0 ? "+" : "";
+          return "<li>" + d.year + " " + esc(d.label) + ": " + d.upload.toFixed(1) + " (Capital IQ) vs " + d.panel.toFixed(1) +
+            " (panel), " + sign + (d.pct * 100).toFixed(0) + "%</li>";
+        }).join("") + "</ul>";
+    }
+    msg.innerHTML = '<div class="flag"><b>Figures loaded for ' + parsed.rows.length + " year(s). Check them in step 2, then click Run screen.</b>" +
+      source + basis + warn + "</div>";
   }
   $("uploadFile").addEventListener("change", function (e) {
     var file = e.target.files[0];
@@ -486,7 +498,7 @@
         $("uploadMsg").innerHTML = '<p class="note">The file could not be read: ' + esc(err.message) + "</p>";
         return;
       }
-      showUpload(RedFlagUpload.parseWorkbook(XLSX, wb, { years: YEARS }));
+      showUpload(RedFlagUpload.parseWorkbook(XLSX, wb, { years: YEARS, panelCompanies: PANEL_DATA.companies }));
     };
     if (isCsv) reader.readAsText(file); else reader.readAsArrayBuffer(file);
   });
