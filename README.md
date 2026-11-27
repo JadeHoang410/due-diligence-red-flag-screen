@@ -58,11 +58,14 @@ Babcock & Wilcox Enterprises: operating cash flow was negative in every flagged 
 
 Open the live page at https://jadehoang410.github.io/due-diligence-red-flag-screen/ . Pick a company, see its six years of flags, and run the screen on any figures you enter. To run it offline, download the repository and open `docs/index.html` in a browser.
 
+To screen your own company, download the template (CSV), enter one row per year in millions, and upload the file (CSV or Excel). The page checks the file and lists any errors before anything is loaded. Missing fields are allowed; measures that need them are skipped. Nothing is uploaded to a server.
+
+
 Join the waitlist for the paid version: https://form.typeform.com/to/hSjUpTxt . The screen and the deck generator stay free.
 
 After a screen runs, **Download deck (PPTX)** builds a PowerPoint file from the same results. It has an executive summary, flags by year, a flag heatmap, EBITDA margin, cash conversion, working capital, and leverage and cover against the panel, one slide per flagged year, questions and data requests, the figures used, and the method and limits. Charts and tables are native and editable. It uses no AI, and every number is the screen's own output.
 
-Tests: `node docs/parity_test.js` checks the browser engine against the Python rules (365 flags in each). `node docs/deck_test.js` builds a PPTX for every company and checks it against the engine (run `npm install` first). `python3 docs/browser_test.py` runs the page in a headless browser.
+Tests: `node docs/parity_test.js` checks the browser engine against the Python rules (365 flags in each). `node docs/deck_test.js` builds a PPTX for every company and checks it against the engine (run `npm install` first). `node docs/upload_test.js` checks the file upload, CSV and Excel (`npm install` first). `python3 docs/browser_test.py` runs the page in a headless browser.
 
 ## How to run
 

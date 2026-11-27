@@ -4,9 +4,10 @@
   "private": true,
   "description": "Rule-based red-flag screen for US industrial companies, with a PowerPoint deck generator.",
   "scripts": {
-    "test": "node docs/parity_test.js && node docs/deck_test.js"
+    "test": "node docs/parity_test.js && node docs/deck_test.js && node docs/upload_test.js"
   },
   "devDependencies": {
-    "pptxgenjs": "3.12.0"
+    "pptxgenjs": "3.12.0",
+    "xlsx": "0.18.5"
   }
 }
