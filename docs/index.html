@@ -54,6 +54,13 @@
   .pill.high { background:var(--high-bg); color:var(--high); }
   .pill.medium { background:var(--med-bg); color:var(--med); }
   .actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px; }
+  .paths { display:grid; grid-template-columns:1fr auto 1fr; gap:16px; align-items:stretch; }
+  .path { border:1px solid var(--line); border-radius:6px; padding:16px; background:#FAFBFC; }
+  .path h3 { font-size:15px; }
+  .path label { margin-top:12px; }
+  .path select { width:100%; min-width:0; }
+  .or { align-self:center; color:var(--muted); font-weight:600; text-transform:uppercase; font-size:12px; letter-spacing:.5px; }
+  @media (max-width:820px) { .paths { grid-template-columns:1fr; } .or { text-align:center; } }
   .disclaimer { font-size:12px; color:var(--muted); margin-top:20px; border-top:1px solid var(--line); padding-top:12px; }
   .file-msg ul { margin:6px 0 0 18px; padding:0; }
   @media (max-width:820px) { .charts { grid-template-columns:1fr; } select { min-width:0; width:100%; } input[type=text] { min-width:0; width:100%; } }
@@ -70,35 +77,36 @@
 <main class="wrap">
 
   <section class="card">
-    <h2><span class="step">1</span>Choose the company</h2>
-    <div class="row">
-      <div>
-        <label for="companySelect">Load a company from the panel</label>
+    <h2><span class="step">1</span>Get the company's figures</h2>
+    <div class="paths">
+      <div class="path">
+        <h3>A. Use a company from the panel</h3>
+        <p class="note">44 US industrial companies, 2019 to 2024. The figures are already in the tool.</p>
+        <label for="companySelect">Company</label>
         <select id="companySelect"></select>
+        <div class="actions"><button id="loadBtn" type="button">Load and run screen</button></div>
       </div>
-      <button id="loadBtn" class="secondary" type="button">Load figures</button>
-    </div>
-    <div class="divider"></div>
-    <div class="row">
-      <div>
-        <label for="companyName">Company name (shown in results and deck)</label>
-        <input id="companyName" type="text" placeholder="e.g. Example Industrial plc">
-      </div>
-    </div>
-    <div class="divider"></div>
-    <div class="row">
-      <div>
-        <label for="uploadFile">Upload figures (CSV or Excel)</label>
+      <div class="or">or</div>
+      <div class="path">
+        <h3>B. Upload your own figures</h3>
+        <p class="note">One row per year, in millions. Download the template, fill it in, then upload it.</p>
+        <div class="actions"><button id="templateLink" class="secondary" type="button">Download template (CSV)</button></div>
+        <label for="uploadFile">Choose a file (CSV or Excel)</label>
         <input id="uploadFile" type="file" accept=".csv,.xlsx,.xls">
+        <div id="uploadMsg" class="file-msg"></div>
       </div>
-      <div class="note"><a href="#" id="templateLink">Download the template (CSV)</a><br>One row per year, in millions. Blank fields are allowed.</div>
     </div>
-    <div id="uploadMsg" class="file-msg"></div>
   </section>
 
   <section class="card">
-    <h2><span class="step">2</span>Check the figures (USD millions)</h2>
-    <p class="note">Enter or correct the figures for each year. EBITDA = operating income + depreciation and amortisation. Leave a cell blank if the company does not report it.</p>
+    <h2><span class="step">2</span>Check the figures</h2>
+    <div class="row">
+      <div>
+        <label for="companyName">Company name</label>
+        <input id="companyName" type="text" placeholder="e.g. Example Industrial plc">
+      </div>
+    </div>
+    <p class="note">All figures in USD millions. Blank cells are skipped. EBITDA = operating income + depreciation and amortisation.</p>
     <div class="scroll">
       <table id="grid">
         <thead><tr>
