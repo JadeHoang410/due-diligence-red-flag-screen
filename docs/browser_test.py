@@ -1,4 +1,4 @@
-"""Headless browser test for web/index.html: load a panel company, run the screen, read the result."""
+"""Headless browser test for docs/index.html: load a panel company, run the screen, read the result."""
 import pathlib, re, sys
 from playwright.sync_api import sync_playwright
 

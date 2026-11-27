@@ -1,4 +1,4 @@
-// Tests for the deck generator. Run: node web/deck_test.js
+// Tests for the deck generator. Run: node docs/deck_test.js
 // For every company in the panel: build the PowerPoint, check it writes a non-empty file,
 // check the slide count matches the flagged years, and check no slide holds NaN or undefined.
 const fs = require("fs");
