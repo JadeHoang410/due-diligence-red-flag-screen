@@ -59,7 +59,25 @@
       <button id="loadBtn" class="secondary" type="button">Load figures</button>
       <button id="clearBtn" class="secondary" type="button">Clear grid</button>
     </div>
-    <p class="note">Or type your own figures below. Units: millions, in one currency. EBITDA = operating income + depreciation and amortisation. Leave a cell blank if the company does not report it.</p>
+    <div class="row" style="margin-top:12px">
+      <div>
+        <label for="companyName">Company name (shown in the results and the deck)</label>
+        <input id="companyName" type="text" placeholder="e.g. Example Industrial plc" style="min-width:280px">
+      </div>
+    </div>
+  </div>
+
+  <h2>Or upload the company's figures</h2>
+  <div class="card">
+    <p class="note">Upload a CSV or Excel file with one row per year, figures in millions. <a href="#" id="templateLink">Download the template (CSV)</a>. Leave a field blank if the company does not report it; measures that need it are then skipped.</p>
+    <div class="row">
+      <div>
+        <label for="uploadFile">CSV or Excel file (.csv, .xlsx, .xls)</label>
+        <input id="uploadFile" type="file" accept=".csv,.xlsx,.xls">
+      </div>
+    </div>
+    <div id="uploadMsg"></div>
+    <p class="note">Or type your own figures in the grid below. Units: millions, in one currency. EBITDA = operating income + depreciation and amortisation. Leave a cell blank if the company does not report it.</p>
   </div>
 
   <h2>2. Enter figures by year</h2>
@@ -84,6 +102,8 @@
 <script src="panel.js"></script>
 <script src="engine.js"></script>
 <script src="vendor/pptxgen.bundle.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="upload.js"></script>
 <script src="deck.js"></script>
 <script>
 (function () {
@@ -110,6 +130,7 @@
 
   var gridBody = document.getElementById("gridBody");
   var select = document.getElementById("companySelect");
+  var nameInput = document.getElementById("companyName");
   var results = document.getElementById("results");
   var lastRun = null;
 
@@ -182,9 +203,8 @@
     var flags = RedFlagEngine.flagCompany(metrics, THRESH);
     var high = flags.filter(function (f) { return f.severity === "high"; }).length;
     var shortYears = RedFlagEngine.shortlistYears(flags);
-    var pick = select.options[select.selectedIndex];
     lastRun = {
-      company: (pick && pick.value) ? pick.textContent : "Entered figures",
+      company: nameInput.value.trim() || "Entered figures",
       metrics: metrics, flags: flags, shortYears: shortYears
     };
     document.getElementById("deckBtn").disabled = false;
@@ -228,13 +248,64 @@
     var cik = select.value;
     if (!cik) return;
     var c = PANEL_DATA.companies.filter(function (x) { return String(x.cik) === String(cik); })[0];
+    nameInput.value = c.name;
     setGrid(c);
     run();
   });
   document.getElementById("clearBtn").addEventListener("click", function () {
-    setGrid(null); results.innerHTML = '<p class="note">Grid cleared.</p>';
+    setGrid(null); nameInput.value = ""; document.getElementById("uploadMsg").innerHTML = "";
+    results.innerHTML = '<p class="note">Grid cleared.</p>';
   });
   document.getElementById("runBtn").addEventListener("click", run);
+
+  // Upload: read the file in the browser, check it, then fill the grid.
+  function fillGrid(rows) {
+    setGrid(null);
+    rows.forEach(function (r) {
+      FIELDS.forEach(function (f) {
+        var inp = gridInputs(r.year, f[0]);
+        if (inp && r[f[0]] != null) inp.value = Number(r[f[0]]).toFixed(3);
+      });
+    });
+  }
+  function showUpload(parsed) {
+    var msg = document.getElementById("uploadMsg");
+    if (parsed.errors.length) {
+      msg.innerHTML = '<div class="flag high"><b>The file was not loaded. Fix these and upload again:</b><ul>' +
+        parsed.errors.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul></div>";
+      return;
+    }
+    fillGrid(parsed.rows);
+    if (parsed.company) nameInput.value = parsed.company;
+    var warn = parsed.warnings.length
+      ? "<ul>" + parsed.warnings.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" : "";
+    msg.innerHTML = '<div class="flag"><b>Figures loaded for ' + parsed.rows.length + ' year(s). Check them in the grid, then click Run screen.</b>' + warn + "</div>";
+  }
+  document.getElementById("uploadFile").addEventListener("change", function (e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var isCsv = /\.csv$/i.test(file.name);
+    var reader = new FileReader();
+    reader.onload = function () {
+      var wb;
+      try {
+        wb = isCsv ? XLSX.read(reader.result, { type: "string" }) : XLSX.read(new Uint8Array(reader.result), { type: "array" });
+      } catch (err) {
+        document.getElementById("uploadMsg").innerHTML = '<p class="note">The file could not be read: ' + esc(err.message) + '</p>';
+        return;
+      }
+      showUpload(RedFlagUpload.parseWorkbook(XLSX, wb, { years: YEARS }));
+    };
+    if (isCsv) reader.readAsText(file); else reader.readAsArrayBuffer(file);
+  });
+  document.getElementById("templateLink").addEventListener("click", function (e) {
+    e.preventDefault();
+    var blob = new Blob([RedFlagUpload.templateCsv(YEARS)], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "company_figures_template.csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
   document.getElementById("deckBtn").addEventListener("click", function () {
     if (!lastRun) return;
     var rowsDollars = readGrid().map(function (r) {
