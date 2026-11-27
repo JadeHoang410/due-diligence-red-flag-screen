@@ -139,8 +139,11 @@
     function slideWithTitle(title, footer) {
       var s = pres.addSlide();
       s.slideNumber = { x: 12.4, y: 7.0, fontSize: 9, color: GREY };
-      s.addText(title, { x: 0.5, y: 0.3, w: 12.3, h: 0.9, fontFace: FONT, fontSize: 22, bold: true, color: NAVY, valign: "top" });
-      s.addShape(pres.shapes.LINE, { x: 0.5, y: 1.2, w: 12.3, h: 0, line: { color: LIGHT, width: 1 } });
+      s.addShape(pres.shapes.RECTANGLE, { x: 0, y: 0, w: 13.333, h: 0.12, fill: { color: NAVY }, line: { color: NAVY } });
+      s.addText(company, { x: 0.5, y: 0.16, w: 8.0, h: 0.3, fontFace: FONT, fontSize: 10, color: GREY });
+      s.addText("Draft for discussion", { x: 8.8, y: 0.16, w: 4.0, h: 0.3, fontFace: FONT, fontSize: 10, color: GREY, align: "right", italic: true });
+      s.addText(title, { x: 0.5, y: 0.45, w: 12.3, h: 0.85, fontFace: FONT, fontSize: 22, bold: true, color: NAVY, valign: "top" });
+      s.addShape(pres.shapes.LINE, { x: 0.5, y: 1.3, w: 12.3, h: 0, line: { color: "B8C0CC", width: 1 } });
       if (footer) s.addText(footer, { x: 0.5, y: 6.95, w: 11.6, h: 0.35, fontFace: FONT, fontSize: 9, color: GREY });
       return s;
     }
@@ -148,10 +151,12 @@
     // 1. Title
     var t = pres.addSlide();
     t.background = { color: NAVY };
+    t.addShape(pres.shapes.RECTANGLE, { x: 0.8, y: 2.15, w: 1.2, h: 0.06, fill: { color: "C9A227" }, line: { color: "C9A227" } });
     t.addText(company, { x: 0.8, y: 2.3, w: 11.7, h: 1.2, fontFace: FONT, fontSize: 36, bold: true, color: WHITE });
     t.addText("Red-flag screen, " + years[0] + " to " + last, { x: 0.8, y: 3.5, w: 11.7, h: 0.6, fontFace: FONT, fontSize: 20, color: "D9DDE6" });
     t.addText("Indicators for investigation, not conclusions. Peer-relative against 44 US industrial companies.",
       { x: 0.8, y: 4.3, w: 11.7, h: 0.6, fontFace: FONT, fontSize: 14, color: "D9DDE6" });
+    t.addText("Draft for discussion", { x: 0.8, y: 6.7, w: 6, h: 0.4, fontFace: FONT, fontSize: 11, color: "C9D1E0", italic: true });
 
     // 2. Executive summary
     var verdictHead = shortYears.length
