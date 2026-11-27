@@ -56,7 +56,7 @@ Babcock & Wilcox Enterprises: operating cash flow was negative in every flagged 
 
 ## Web tool
 
-Open the live page at https://jadehoang410.github.io/due-diligence-red-flag-screen/ . Pick a company, see its six years of flags, and run the screen on any figures you enter. To run it offline, download the repository and open `docs/index.html` in a browser.
+Open the live page at https://jadehoang410.github.io/due-diligence-red-flag-screen/ . Pick a company, see the verdict, KPIs, six charts against the panel, the flag heatmap and the questions for management on one dashboard. Run the screen on any figures you enter, or upload a file. To run it offline, download the repository and open `docs/index.html` in a browser.
 
 To screen your own company, download the template (CSV), enter one row per year in millions, and upload the file (CSV or Excel). The page checks the file and lists any errors before anything is loaded. Missing fields are allowed; measures that need them are skipped. Nothing is uploaded to a server.
 
