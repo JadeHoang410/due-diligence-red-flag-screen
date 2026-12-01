@@ -33,7 +33,6 @@ From 2021 to 2024, receivables grew 113% and revenue grew 72%. Receivable days r
 - Excluding the gain, operating income is $42.2m. Adding depreciation and amortisation of $24.9m gives EBITDA of $67.1m, against $130.8m including the gain.
 - Operating cash flow was $5.9m, so cash conversion on the ex-gain basis is 9%.
 - The company's own adjusted EBITDA for 2025 is $90.3m. It adds back stock compensation ($13.1m) and other items, starting from net income attributable to CECO. Its reconciliation is not built from operating income, so it doesn't match the $67.1m here. The difference is a definition difference, not a second error.
-- Capital IQ's 2025 operating income is $11.7m higher than the ex-gain SEC figure. This is a classification difference between the two sources. It doesn't change the conclusion above.
 - The screen's panel covers 2019 to 2024, so it doesn't use the 2025 gain.
 
 ## Questions for management
