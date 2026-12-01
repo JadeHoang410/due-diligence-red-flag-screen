@@ -23,7 +23,7 @@ Which companies in a peer group show warning signs on several measures in the sa
 - **Outside the group:** the peer comparison is not like-for-like. The screen does not check size or sector for you. Read results as a rough guide only.
 - **Missing lines:** measures that need a line the company does not report (for example receivables or inventory, which many service and software companies lack) are skipped, so such companies get fewer flags. A missing measure is not a clean result.
 
-## Worked example
+## Case study: CECO
 
 See [CECO quality of earnings](analysis/ceco_quality_of_earnings.md): EBITDA against cash conversion and receivables for one company in the panel, using SEC figures only.
 
